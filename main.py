@@ -1,3 +1,5 @@
+from consts import *
+
 import math
 import random
 import typing
@@ -25,7 +27,7 @@ class MineralType:
     name: str
     category: str
     value: int
-    density: int
+    density: int  # kg/m^3
 
 
 mineral_types = {}
@@ -88,8 +90,8 @@ def get_planet_lifeform_types(count):
     types = []
     for _ in range(count):
         lifeform_type = random.choice(lifeform_types)
-        while lifeform_type.name == 'Evil One' \
-                or lifeform_type.name == 'Brainbox Bulldozers' \
+        while lifeform_type.name == 'Evil One'\
+                or lifeform_type.name == 'Brainbox Bulldozers'\
                 or lifeform_type.name == 'ZEX\'s Beauty':
             lifeform_type = random.choice(lifeform_types)
         types.append(lifeform_type)
@@ -103,7 +105,7 @@ class PlanetType:
     surface: str
     color: str
     tectonics: tuple[int, int]
-    density: tuple[float, float]
+    density: tuple[float, float]  # g/cm^3
     weather: tuple[int, int]
     minerals: list
 
@@ -241,13 +243,14 @@ star_radius_map = {
 
 def get_star_luminosity(temperature, radius):
     t2 = temperature * temperature
-    return 3.45490e11 * t2 * t2 * radius * radius
+    solar_radius = radius * SOLAR_RADIUS_M
+    return 4.0 * math.pi * STEFAN_BOLTZMANN_W_M2_K4 * t2 * t2 * solar_radius * solar_radius
 
 
 def get_star_mass(luminosity):
-    luminosity /= 3.828e26
-    return 0.772551 * luminosity ** 0.3 + 0.0000503279 * math.sqrt(luminosity) +\
-        3.12500e-5 * luminosity * math.tanh(1.0e-7 * luminosity)
+    solar_luminosity = luminosity / SOLAR_LUMINOSITY_W
+    return 0.772551 * solar_luminosity ** 0.3 + 0.0000503279 * math.sqrt(solar_luminosity) +\
+        3.12500e-5 * solar_luminosity * math.tanh(1.0e-7 * solar_luminosity)
 
 
 system_planet_max_count_map = {
@@ -292,7 +295,8 @@ def get_planet_atmosphere(weather):
 
 
 def get_planet_temperature(luminosity, orbit, atmosphere):
-    t4 = luminosity / (6.363135e16 * orbit * orbit)
+    orbit_m = orbit * AU_M
+    t4 = luminosity / (16.0 * math.pi * STEFAN_BOLTZMANN_W_M2_K4 * orbit_m * orbit_m)
     modifier = 5.522
     if atmosphere < 126.0:
         modifier = 0.1485 * atmosphere ** (1.1185 - math.log1p(0.04 * math.sqrt(atmosphere)))
@@ -318,7 +322,7 @@ def get_moon_radius(size, planet_radius):
 
 
 def get_planet_mass(density, radius):
-    return 4.18879020478639 * density * radius * radius * radius
+    return (density / EARTH_DENSITY_G_CM3) * radius * radius * radius
 
 
 def get_planet_day(weather, mass):
@@ -399,22 +403,22 @@ class PlanetData:
     number: int
     type_name: str
     surface: str
-    orbit: float
-    atmosphere: float
-    temperature: float
-    weather: int
-    tectonics: int
-    mass: float
-    radius: float
-    gravity: float
-    day: float
-    tilt: int
+    orbit: float  # AU for planets, Earth radii for moons
+    atmosphere: float  # atm
+    temperature: float  # K
+    weather: int  # 1 to 8 inclusive
+    tectonics: int  # 1 to 8 inclusive
+    mass: float  # Earth masses
+    radius: float  # Earth radii
+    gravity: float  # Relative to EARTH_SURFACE_GRAVITY_M_S2
+    day: float  # Earth days
+    tilt: int  # Degrees
     fuel_use: float
     minerals: list
     lifeforms: list
     moons: list
     direction: int
-    initial_angle: float
+    initial_angle: float  # Radians
 
 
 def planet_str(p, is_moon):
@@ -422,8 +426,8 @@ def planet_str(p, is_moon):
     lifeforms = ';;'.join([f'{life.name}' for life in p.lifeforms])
     moons = '' if is_moon else '^^'.join([planet_str(m, True) for m in p.moons])
     s = '::' if is_moon else '??'
-    return f'{p.number}{s}{p.type_name}{s}{p.surface}{s}{p.orbit}{s}{p.atmosphere}{s}{p.temperature}{s}{p.weather}{s}' \
-           f'{p.tectonics}{s}{p.mass}{s}{p.radius}{s}{p.gravity}{s}{p.day}{s}{p.tilt}{s}{p.fuel_use}{s}' \
+    return f'{p.number}{s}{p.type_name}{s}{p.surface}{s}{p.orbit}{s}{p.atmosphere}{s}{p.temperature}{s}{p.weather}{s}'\
+           f'{p.tectonics}{s}{p.mass}{s}{p.radius}{s}{p.gravity}{s}{p.day}{s}{p.tilt}{s}{p.fuel_use}{s}'\
            f'{minerals}{s}{lifeforms}{s}{moons}{s}{p.direction}{s}{p.initial_angle}'
 
 
