@@ -323,7 +323,7 @@ def get_planet_mass(density, radius):
 
 def get_planet_day(weather, mass):
     z = 0.0232174 + mass ** -0.298527
-    return 0.5 * (z + max(0.0, random.gauss(weather, weather)) ** z)
+    return 0.5 * (z + max(0.0, random.gauss(weather, weather)) ** min(z, 2.0))
 
 
 def get_planet_tilt():
