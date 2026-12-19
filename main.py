@@ -102,9 +102,9 @@ class PlanetType:
     size: str
     surface: str
     color: str
-    tectonics: (int, int)
-    density: (float, float)
-    weather: (int, int)
+    tectonics: tuple[int, int]
+    density: tuple[float, float]
+    weather: tuple[int, int]
     minerals: list
 
 
@@ -485,7 +485,7 @@ def get_planet(is_moon, i, star_size, star_radius, star_luminosity, system_rotat
 
     moons = []
     if not is_moon:
-        moon_probability = moon_chance_map[star_size]
+        moon_probability = moon_chance_map[size]
         for j in range(moon_max_count_map[size]):
             if random.random() < moon_probability:
                 moon = get_planet(True, i, star_size, star_radius, star_luminosity, system_rotation, radius, tilt)
