@@ -13,28 +13,28 @@ Antliae	Gamma	Green	Dwarf	283.1 : 885.4
 Antliae	Delta	Blue	Dwarf	305.0 : 883.3
 Antliae	Epsilon	White	Dwarf	253.5 : 891.7
 Antliae	Zeta	Red	Dwarf	258.1 : 910.5
-Apodis	Alpha	Yellow	Super-Giant	258.2 : 850.7	Melnorme Trade World
+Apodis	Alpha	Yellow	Super-Giant	258.2 : 850.7	Melnorme location (2155 only)
 Apodis	Beta	Red	Dwarf	259.3 : 856.9
 Apodis	Gamma	Orange	Dwarf	256.2 : 857.2
 Apodis	Delta	Green	Dwarf	253.6 : 850.4
 Aquarii	Alpha	Green	Dwarf	856.0 : 863.8
-Aquarii	Beta	Green	Dwarf	863.0 : 869.3	Utwig Homeworld (planet I)
+Aquarii	Beta	Green	Dwarf	863.0 : 869.3	Utwig Homeworld (planet I);  Ultron not broken in 2134
 Aquarii	Gamma	Orange	Dwarf	853.4 : 879.7	Rainbow World
 Aquarii	Delta	Blue	Dwarf	858.8 : 881.2
 Aquarii	Epsilon	Blue	Dwarf	875.0 : 864.5
 Aquarii	Zeta	Orange	Dwarf	862.5 : 856.2
 Aquarii	Eta	White	Dwarf	849.2 : 857.8
-Aquilae	Alpha	Blue	Super-Giant	915.9 : 974.5	Melnorme Trade World
+Aquilae	Alpha	Blue	Super-Giant	915.9 : 974.5	Melnorme location (2155 only)
 Aquilae	Beta	Red	Dwarf	918.6 : 974.1
 Aquilae	Gamma	Red	Dwarf	912.0 : 974.1
 Aquilae	Delta	Yellow	Dwarf	914.4 : 968.6
 Aquilae	Epsilon	Orange	Dwarf	914.7 : 979.0
 Arae	Alpha	White	Dwarf	933.9 : 084.3
-Arae	Beta	Yellow	Super-Giant	933.3 : 093.7	Melnorme Trade World
+Arae	Beta	Yellow	Super-Giant	933.3 : 093.7	Melnorme location (2155 only)
 Arae	Gamma	Blue	Dwarf	941.9 : 094.2
 Arae	Delta	Yellow	Dwarf	929.2 : 075.0
 Arae	Epsilon	Blue	Dwarf	923.7 : 082.1
-Arcturus		Orange	Dwarf	964.5 : 579.1	Burvixese Homeworld (planet I)
+Arcturus		Orange	Dwarf	964.5 : 579.1	Burvixese Homeworld (planet I); inhabited in 2134, ruins and moon I-A caster in 2155
 Arianni	Alpha	Blue	Dwarf	739.5 : 175.0
 Arianni	Beta	Yellow	Dwarf	718.7 : 183.3
 Arianni	Gamma	Yellow	Dwarf	739.5 : 168.7
@@ -48,7 +48,7 @@ Aurigae	Beta	Orange	Dwarf	808.0 : 201.1
 Aurigae	Gamma	White	Dwarf	816.3 : 200.9
 Aurigae	Delta	White	Dwarf	818.7 : 193.7
 Bellatrix		Yellow	Dwarf	545.8 : 191.6
-Betelgeuse		Blue	Dwarf	412.5 : 377.0	Syreen adopted Homeworld (planet I)
+Betelgeuse		Blue	Dwarf	412.5 : 377.0	Planet I; unpopulated in 2134, Syreen Homeworld in 2155
 Bootis	Alpha	Green	Dwarf	022.9 : 266.6
 Bootis	Beta	Yellow	Dwarf	035.1 : 275.8
 Bootis	Gamma	Orange	Dwarf	038.4 : 290.0
@@ -57,8 +57,8 @@ Bootis	Epsilon	Red	Dwarf	013.8 : 269.6
 Bootis	Zeta	Red	Dwarf	016.7 : 287.5
 Bootis	Eta	Orange	Dwarf	067.2 : 286.3
 Brahe	Alpha	Orange	Dwarf	620.8 : 233.3
-Brahe	Beta	Green	Dwarf	639.5 : 231.2	Sun Device (planet I)
-Brahe	Gamma	White	Dwarf	635.4 : 272.9	Mycon Egg Case (planet I)
+Brahe	Beta	Green	Dwarf	639.5 : 231.2	Shattered World (planet I); Sun Device
+Brahe	Gamma	White	Dwarf	635.4 : 272.9	Shattered World (planet I); Mycon Egg Case
 Brahe	Delta	Green	Dwarf	645.8 : 275.0
 Brahe	Epsilon	Orange	Dwarf	641.6 : 262.5
 Brahe	Zeta	Red	Dwarf	650.0 : 245.8
@@ -71,7 +71,7 @@ Camelopardalis	Alpha	Yellow	Giant	606.2 : 404.1
 Camelopardalis	Beta	Green	Dwarf	595.8 : 408.3
 Camelopardalis	Gamma	Green	Dwarf	612.5 : 393.7
 Camelopardalis	Delta	Green	Dwarf	627.0 : 383.3
-Camelopardalis	Epsilon	Orange	Dwarf	593.7 : 393.7	Syreen Vault (satellite I-C)
+Camelopardalis	Epsilon	Orange	Dwarf	593.7 : 393.7	Moon I-A; Syreen fleet vault in 2155
 Camelopardalis	Zeta	Orange	Dwarf	616.6 : 412.5
 Camelopardalis	Eta	Orange	Dwarf	620.8 : 422.9
 Camelopardalis	Theta	Red	Dwarf	589.5 : 402.0
@@ -93,7 +93,7 @@ Cassiopeiae	Beta	Green	Dwarf	377.0 : 525.0
 Cassiopeiae	Gamma	Yellow	Dwarf	367.9 : 506.9
 Cassiopeiae	Delta	Yellow	Dwarf	387.5 : 514.5
 Cassiopeiae	Epsilon	Red	Dwarf	399.4 : 518.5
-Centauri	Alpha	Red	Super-Giant	155.9 : 099.3	Melnorme Trade World
+Centauri	Alpha	Red	Super-Giant	155.9 : 099.3	Melnorme location (2155 only)
 Centauri	Beta	Green	Dwarf	141.2 : 090.5
 Centauri	Gamma	Green	Dwarf	157.9 : 111.5
 Centauri	Delta	Yellow	Dwarf	131.2 : 126.0
@@ -101,7 +101,7 @@ Centauri	Epsilon	Green	Dwarf	151.5 : 086.6
 Centauri	Zeta	Red	Giant	146.3 : 077.9
 Cephei	Alpha	Green	Giant	375.0 : 583.3
 Cephei	Beta	Red	Giant	362.5 : 575.0
-Cerenkov	Alpha	Blue	Dwarf	422.1 : 198.6	Admiral ZEX (planet I)
+Cerenkov	Alpha	Blue	Dwarf	422.1 : 198.6	Planet I; ZEX retirement estate and Shofixti Maidens in 2155
 Cerenkov	Beta	Orange	Dwarf	450.0 : 200.0
 Ceti	Alpha	White	Giant	287.5 : 447.9
 Ceti	Beta	Blue	Dwarf	287.5 : 404.1
@@ -135,10 +135,10 @@ Columbae	Alpha	White	Giant	075.0 : 645.8
 Columbae	Beta	Red	Dwarf	077.0 : 660.2
 Columbae	Gamma	Green	Dwarf	072.9 : 620.8
 Copernicus	Alpha	Green	Dwarf	579.1 : 262.5
-Copernicus	Beta	Yellow	Dwarf	600.8 : 263.1	Syra and Mycon Egg Case (planet I)
+Copernicus	Beta	Yellow	Dwarf	600.8 : 263.1	Shattered Syra (planet I); Mycon Egg Case
 Copernicus	Gamma	Red	Dwarf	562.5 : 252.0
 Corvi	Alpha				victim of interdimensional fatigue
-Corvi	Beta	Green	Dwarf	033.3 : 981.2	Slylandro Homeworld (planet IV)
+Corvi	Beta	Green	Dwarf	033.3 : 981.2	Slylandro Homeworld (planet IV); no probes in 2134
 Corvi	Gamma	Green	Dwarf	006.2 : 947.9
 Corvi	Delta	Orange	Dwarf	100.0 : 939.5
 Corvi	Epsilon	Red	Dwarf	010.4 : 912.5
@@ -147,7 +147,7 @@ Corvi	Eta	Red	Dwarf	102.0 : 993.7
 Crateris	Alpha	Blue	Giant	601.4 : 563.2
 Crateris	Beta	Yellow	Dwarf	610.7 : 578.5
 Crateris	Gamma	White	Dwarf	616.6 : 600.0
-Crateris	Delta	Yellow	Dwarf	620.0 : 593.5	Sa-Matra (orbiting planet V)
+Crateris	Delta	Yellow	Dwarf	620.0 : 593.5	Planet V; Sa-Matra location in 2155
 Crateris	Epsilon	Yellow	Dwarf	630.1 : 587.5
 Crateris	Zeta	Orange	Dwarf	649.6 : 603.2
 Crateris	Eta	Red	Dwarf	642.9 : 595.8
@@ -182,7 +182,7 @@ Draconis	Nu	Red	Dwarf	230.0 : 886.1
 Draconis	Xi	Red	Dwarf	258.8 : 865.3
 Equulei	Alpha	Blue	Dwarf	591.0 : 662.4
 Equulei	Beta	Blue	Dwarf	602.0 : 672.9
-Eridani	Alpha	Yellow	Super-Giant	587.5 : 772.9	Melnorme Trade World
+Eridani	Alpha	Yellow	Super-Giant	587.5 : 772.9	Melnorme location (2155 only)
 Eridani	Beta	White	Dwarf	595.8 : 764.5
 Eridani	Gamma	White	Dwarf	579.1 : 758.3
 Formalhaut		Red	Dwarf	437.5 : 856.2
@@ -208,14 +208,14 @@ Giclas	Theta	Orange	Dwarf	067.5 : 074.2
 Gorno	Alpha	Blue	Dwarf	277.1 : 014.6
 Gorno	Beta	Orange	Dwarf	281.4 : 008.9
 Gorno	Gamma	Orange	Dwarf	293.9 : 011.6
-Gorno	Delta	Blue	Dwarf	290.8 : 026.9	Shofixti Homeworld (planet I)
+Gorno	Delta	Blue	Dwarf	290.8 : 026.9	Shofixti Homeworld (planet I); intact in 2134, devastated in 2155
 Gorno	Epsilon	Green	Dwarf	282.0 : 030.1
-Groombridge		White	Giant	966.0 : 904.2	Rainbow World
+Groombridge		White	Giant	996.0 : 904.2	Rainbow World
 Gruis	Alpha	White	Dwarf	227.4 : 366.3
 Gruis	Beta	White	Dwarf	214.8 : 355.1
 Gruis	Gamma	White	Dwarf	225.0 : 370.8
 Gruis	Delta	Red	Dwarf	235.4 : 374.1
-Gruis	Epsilon	Orange	Giant	241.6 : 368.7	Spathi Homeworld (planet I)
+Gruis	Epsilon	Orange	Giant	241.6 : 368.7	Spathi Homeworld (planet I); Evil Ones on I, Spathi on I-A; caster on I-A after Spathi return to Spathiwa
 Gruis	Zeta	White	Dwarf	258.3 : 375.0
 Gruis	Eta	Orange	Dwarf	247.9 : 395.8
 Herculis	Alpha	White	Dwarf	160.4 : 364.5
@@ -248,7 +248,7 @@ Hydrae	Gamma	Red	Dwarf	816.6 : 625.0
 Hyginus	Alpha	Red	Dwarf	852.0 : 416.6
 Hyginus	Beta	Red	Dwarf	864.5 : 406.2
 Hyperion		Orange	Dwarf	656.2 : 127.0
-Illuminati	Alpha	Red	Super-Giant	235.4 : 329.1	Melnorme Trade World
+Illuminati	Alpha	Red	Super-Giant	235.4 : 329.1	Melnorme location (2155 only)
 Illuminati	Beta	Orange	Dwarf	252.0 : 343.7
 Illuminati	Gamma	Blue	Dwarf	268.7 : 333.3
 Illuminati	Delta	Yellow	Giant	235.4 : 316.6
@@ -289,7 +289,7 @@ Leporis	Alpha	Orange	Dwarf	807.3 : 858.8
 Leporis	Beta	Orange	Dwarf	766.6 : 866.6	Rainbow World
 Leporis	Gamma	Blue	Dwarf	718.7 : 881.2
 Librae	Alpha	Blue	Dwarf	735.4 : 906.2
-Librae	Beta	Green	Dwarf	741.4 : 912.4	Supox Homeworld (planet I)
+Librae	Beta	Green	Dwarf	741.4 : 912.4	Supox Homeworld (planet I); broken Ultron location in 2155
 Librae	Gamma	Orange	Dwarf	754.5 : 910.7
 Librae	Delta	Orange	Dwarf	779.1 : 918.7
 Librae	Epsilon	White	Dwarf	779.1 : 922.9
@@ -342,7 +342,7 @@ Normae	Gamma	Red	Dwarf	152.0 : 526.1
 Normae	Delta	Green	Dwarf	161.3 : 527.9
 Normae	Epsilon	White	Dwarf	185.4 : 541.6
 Normae	Zeta	Yellow	Dwarf	215.9 : 561.4
-Octantis	Alpha	Green	Super-Giant	157.8 : 666.8	Melnorme Trade World
+Octantis	Alpha	Green	Super-Giant	157.8 : 666.8	Melnorme location (2155 only)
 Octantis	Beta	Green	Dwarf	136.0 : 648.9
 Olber	Alpha	Blue	Dwarf	027.0 : 218.7
 Olber	Beta	Blue	Dwarf	012.5 : 222.9
@@ -350,9 +350,9 @@ Olber	Gamma	Blue	Dwarf	031.2 : 225.0
 Ophiuchi	Alpha	Red	Dwarf	043.7 : 877.0
 Ophiuchi	Beta	Red	Dwarf	047.9 : 887.5
 Ophiuchi	Gamma	Green	Dwarf	033.3 : 891.6
-Organon		Green	Dwarf	685.8 : 057.7
+Organon		Green	Dwarf	685.8 : 057.7	Planet I; Syreen ambush location
 Orionis	Alpha	Green	Dwarf	190.2 : 606.5
-Orionis	Beta	Green	Dwarf	197.8 : 596.8	Umgah Homeworld (planet I)
+Orionis	Beta	Green	Dwarf	197.8 : 596.8	Umgah Homeworld (planet I); Talking Pet location in 2155
 Orionis	Gamma	Orange	Dwarf	192.3 : 587.8
 Orionis	Delta	Yellow	Dwarf	171.4 : 592.6
 Orionis	Epsilon	Orange	Dwarf	154.5 : 581.8
@@ -363,7 +363,7 @@ Orionis	Iota	Blue	Dwarf	211.8 : 637.9
 Orionis	Kappa	Blue	Dwarf	220.0 : 617.6
 Orionis	Lambda	Yellow	Dwarf	215.9 : 607.3
 Orionis	Mu	Blue	Dwarf	222.8 : 603.8
-Pavonis	Alpha	Green	Giant	056.2 : 800.0	Crashed Ur-Quan Dreadnought (planet VII)
+Pavonis	Alpha	Green	Giant	056.2 : 800.0	Planet VII; crashed Ur-Quan Dreadnought in 2155
 Pavonis	Beta	Orange	Dwarf	068.7 : 800.0
 Pegasi	Alpha	Blue	Dwarf	033.3 : 762.5
 Pegasi	Beta	Blue	Dwarf	039.5 : 745.8	Rainbow World
@@ -388,7 +388,7 @@ Piscium	Beta	Orange	Dwarf	879.1 : 354.1
 Piscium	Gamma	Orange	Dwarf	870.8 : 362.5
 Piscium	Delta	Green	Dwarf	877.0 : 345.8
 Pollux		White	Dwarf	565.2 : 009.8
-Procyon		Orange	Dwarf	074.2 : 226.8	Chenjesu/Chmmr Homeworld (planet II)
+Procyon		Orange	Dwarf	074.2 : 226.8	Chenjesu Homeworld (planet II); Chenjesu/Mmrnmhrm slave world in 2155
 Ptolemae	Alpha	Blue	Dwarf	200.4 : 044.1
 Ptolemae	Beta	Yellow	Dwarf	205.8 : 047.5
 Ptolemae	Gamma	Yellow	Dwarf	210.0 : 055.4
@@ -410,7 +410,7 @@ Reticuli	Alpha	Orange	Dwarf	731.2 : 506.2
 Reticuli	Beta	Blue	Dwarf	702.0 : 529.1
 Reticuli	Gamma	Green	Dwarf	741.6 : 508.3	Rainbow World
 Reticuli	Delta	Green	Dwarf	725.0 : 458.3
-Rigel		Orange	Dwarf	210.4 : 208.3
+Rigel		Orange	Dwarf	210.4 : 208.3	Zoq-Fot-Pik Scout encounter (2155 only)
 Sagittae	Alpha	Green	Dwarf	025.0 : 568.7
 Sagittae	Beta	Red	Dwarf	037.1 : 577.2
 Sagittae	Gamma	Red	Dwarf	015.2 : 590.0
@@ -423,9 +423,9 @@ Saurus	Beta	Red	Dwarf	240.2 : 230.9
 Saurus	Gamma	Red	Dwarf	229.8 : 238.5
 Scorpii	Alpha	Blue	Dwarf	646.7 : 187.8
 Scorpii	Beta	White	Dwarf	650.0 : 191.6
-Scorpii	Gamma	Green	Dwarf	647.9 : 206.2
+Scorpii	Gamma	Green	Dwarf	647.9 : 206.2	Shattered World (planet I); Mycon Egg Case
 Scorpii	Delta	Blue	Dwarf	603.6 : 203.5
-Scorpii	Epsilon	Green	Dwarf	629.1 : 220.8	Mycon Homeworld (planet I)
+Scorpii	Epsilon	Green	Dwarf	629.1 : 220.8	Mycon Homeworld (planet I, Shattered)
 Scorpii	Zeta	Blue	Dwarf	650.0 : 220.8
 Sculptoris	Alpha	Blue	Dwarf	604.1 : 156.2
 Sculptoris	Beta				Star suffered mysterious solar implosion
@@ -454,7 +454,7 @@ Sextanis	Delta	Green	Dwarf	487.3 : 096.8
 Sextanis	Epsilon	Blue	Dwarf	477.0 : 089.5
 Sextanis	Zeta	Orange	Dwarf	468.1 : 091.6	Rainbow World
 Sirius		White	Giant	180.6 : 150.7
-Sol		Yellow	Dwarf	175.2 : 145.0	Human Homeworld (planet III)
+Sol		Yellow	Dwarf	175.2 : 145.0	Human Homeworld (planet III); slave shield, starbase and Earthguard in 2155
 Squidi	Alpha	Green	Dwarf	214.5 : 391.6
 Squidi	Beta	Orange	Dwarf	206.2 : 399.1
 Squidi	Gamma	Red	Dwarf	214.5 : 420.8
@@ -475,7 +475,7 @@ Tucanae	Beta	Orange	Dwarf	393.7 : 562.5
 Tucanae	Gamma	Red	Dwarf	408.3 : 551.3
 Unknown		Green		043.8 : 637.2	QuasiSpace portal
 Vega		Red	Dwarf	033.3 : 975.0
-Vela		Yellow	Dwarf	334.5 : 193.1	Human colony (planet I)
+Vela		Yellow	Dwarf	334.5 : 193.1	Planet I; unpopulated before 2134, Human colony in 2155
 Velorum	Alpha	Blue	Dwarf	086.0 : 406.5
 Velorum	Beta	Orange	Dwarf	092.6 : 397.2
 Virginis	Alpha	Green	Dwarf	029.1 : 325.0
@@ -493,13 +493,13 @@ Volantis	Delta	Yellow	Dwarf	097.7 : 195.3
 Volantis	Epsilon	Green	Dwarf	070.5 : 183.8
 Volantis	Zeta	Blue	Giant	073.6 : 173.7
 Volantis	Eta	Green	Dwarf	065.0 : 164.6
-Vulpeculae	Alpha	Green	Super-Giant	365.4 : 258.7	Melnorme Trade World
+Vulpeculae	Alpha	Green	Super-Giant	365.4 : 258.7	Melnorme location (2155 only)
 Vulpeculae	Beta	Green	Dwarf	364.1 : 251.2
-Vulpeculae	Gamma	Green	Dwarf	371.3 : 253.7	Orz Homeworld (planet I)
+Vulpeculae	Gamma	Green	Dwarf	371.3 : 253.7	Planet I; Orz Homeworld in 2155
 Vulpeculae	Delta	Green	Dwarf	372.1 : 261.9	Taalo Homeworld (moon II-C)
 Vulpeculae	Epsilon	Green	Dwarf	366.8 : 266.6
 Vulpeculae	Zeta	Green	Dwarf	360.8 : 263.7
-Vulpeculae	Eta	Green	Dwarf	358.7 : 256.6	Androsynth adopted Homeworld (planet II)
+Vulpeculae	Eta	Green	Dwarf	358.7 : 256.6	Androsynth Homeworld (planet II); inhabited in 2134, ruins in 2155
 Wolf	Alpha	Red	Dwarf	160.1 : 174.6
 Wolf	Beta	Yellow	Dwarf	166.6 : 181.2
-Zeeman		White	Super-Giant	335.2 : 194.0	Melnorme Trade World
+Zeeman		White	Super-Giant	335.2 : 194.0	Melnorme location (2155 only)
