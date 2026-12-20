@@ -56,6 +56,7 @@ class LifeformType:
 
 
 lifeform_types = []
+lifeform_type_map = {}
 
 lifeform_behaviour_map = {
     'Sessile': 's',
@@ -111,6 +112,7 @@ class PlanetType:
 
 
 planet_types = []
+planet_type_map = {}
 
 
 def get_planet_type():
@@ -172,7 +174,7 @@ planet_tectonics_map = {
 }
 
 planet_density_map = {
-    'Gas': (0.50, 1.50),
+    'Gas': (0.5, 1.5),
     'Light': (1.75, 3.25),
     'Low': (2.75, 4.25),
     'Normal': (3.75, 5.25),
@@ -250,7 +252,7 @@ def get_star_luminosity(temperature, radius):
 def get_star_mass(luminosity):
     solar_luminosity = luminosity / SOLAR_LUMINOSITY_W
     return 0.772551 * solar_luminosity ** 0.3 + 0.0000503279 * math.sqrt(solar_luminosity) +\
-        3.12500e-5 * solar_luminosity * math.tanh(1.0e-7 * solar_luminosity)
+        3.125e-5 * solar_luminosity * math.tanh(1.0e-7 * solar_luminosity)
 
 
 system_planet_max_count_map = {
@@ -358,6 +360,15 @@ def get_planet_lifeform_quantity(atmosphere, temperature):
     return 0
 
 
+def get_planet_lifeforms(atmosphere, temperature):
+    lifeforms = []
+    lifeform_quantity = get_planet_lifeform_quantity(atmosphere, temperature)
+    planet_lifeform_types = get_planet_lifeform_types(1 + int(math.sqrt(lifeform_quantity)))
+    for _ in range(lifeform_quantity):
+        lifeforms.append(random.choice(planet_lifeform_types))
+    return lifeforms
+
+
 moon_max_count_map = {
     's': 1,
     'm': 2,
@@ -419,6 +430,28 @@ class PlanetData:
     moons: list
     direction: int
     initial_angle: float  # Radians
+    inhabitants: list
+    shielded: bool
+    starbase: bool
+    artifacts: list
+    sites: list
+    encounters: list
+
+
+@dataclass
+class SystemData:
+    name: str
+    x: str
+    y: str
+    color: str
+    temperature: float
+    size: str
+    radius: float
+    luminosity: float
+    mass: float
+    rotation: int
+    planets: list
+    encounters: list
 
 
 def planet_str(p, is_moon):
@@ -426,13 +459,22 @@ def planet_str(p, is_moon):
     lifeforms = ';;'.join([f'{life.name}' for life in p.lifeforms])
     moons = '' if is_moon else '^^'.join([planet_str(m, True) for m in p.moons])
     s = '::' if is_moon else '??'
+    inhabitants = ';;'.join(p.inhabitants)
+    artifacts = ';;'.join(p.artifacts)
+    sites = ';;'.join(p.sites)
+    encounters = ';;'.join(p.encounters)
     return f'{p.number}{s}{p.type_name}{s}{p.surface}{s}{p.orbit}{s}{p.atmosphere}{s}{p.temperature}{s}{p.weather}{s}'\
            f'{p.tectonics}{s}{p.mass}{s}{p.radius}{s}{p.gravity}{s}{p.day}{s}{p.tilt}{s}{p.fuel_use}{s}'\
-           f'{minerals}{s}{lifeforms}{s}{moons}{s}{p.direction}{s}{p.initial_angle}'
+           f'{minerals}{s}{lifeforms}{s}{moons}{s}{p.direction}{s}{p.initial_angle}{s}'\
+           f'{inhabitants}{s}{int(p.shielded)}{s}{int(p.starbase)}{s}{artifacts}{s}{sites}{s}{encounters}'
 
 
-def get_planet(is_moon, i, star_size, star_radius, star_luminosity, system_rotation, radius=None, tilt=None):
-    planet_type = get_moon_type() if is_moon else get_planet_type()
+def get_planet(is_moon, i, star_size, star_radius, star_luminosity, system_rotation,
+               radius=None, tilt=None, type_name=None, orbit=None, moon_count=None, stats=None):
+    if type_name is None:
+        planet_type = get_moon_type() if is_moon else get_planet_type()
+    else:
+        planet_type = planet_type_map[type_name]
     type_name = planet_type.name
     size = random.choice(moon_size_map[planet_type.size]) if is_moon else planet_type.size
     surface = planet_type.surface
@@ -446,10 +488,11 @@ def get_planet(is_moon, i, star_size, star_radius, star_luminosity, system_rotat
     weather += get_planet_weather_modifier(i)
     weather = clamp(weather, 1, 8)
 
-    orbit = get_planet_orbit(star_radius, i)
+    if orbit is None:
+        orbit = get_planet_orbit(star_radius, i)
     if radius is None:
         radius = random.uniform(*planet_radius_map[size])
-    else:
+    elif is_moon:
         radius = get_moon_radius(size, radius)
     direction = -system_rotation if random.getrandbits(3) == 0 else system_rotation
 
@@ -457,13 +500,18 @@ def get_planet(is_moon, i, star_size, star_radius, star_luminosity, system_rotat
     temperature = get_planet_temperature(
         star_luminosity, orbit, atmosphere
     )
+    day = None
+    if stats is not None:
+        density, radius, atmosphere, temperature, weather, tectonics, day, tilt = stats
     mass = get_planet_mass(density, radius)
     gravity = mass / (radius * radius)
-    day = get_planet_day(weather, mass)
-    if tilt is None:
-        tilt = get_planet_tilt()
-    else:
-        tilt = get_moon_tilt(tilt)
+    if day is None:
+        day = get_planet_day(weather, mass)
+    if stats is None:
+        if tilt is None:
+            tilt = get_planet_tilt()
+        else:
+            tilt = get_moon_tilt(tilt)
 
     initial_angle = random.uniform(0.0, 6.28318530718)
     fuel_use = get_planet_fuel_use(type_name, radius, mass)
@@ -477,21 +525,16 @@ def get_planet(is_moon, i, star_size, star_radius, star_luminosity, system_rotat
             longitude = random_longitude()
             minerals.append((mineral_type, quality, latitude, longitude))
 
-    lifeforms = []
-    lifeform_quantity = get_planet_lifeform_quantity(
-        atmosphere, temperature
-    )
-    planet_lifeform_types = get_planet_lifeform_types(
-        1 + int(math.sqrt(lifeform_quantity))
-    )
-    for _ in range(lifeform_quantity):
-        lifeforms.append(random.choice(planet_lifeform_types))
+    lifeforms = get_planet_lifeforms(atmosphere, temperature)
 
     moons = []
     if not is_moon:
         moon_probability = moon_chance_map[size]
-        for j in range(moon_max_count_map[size]):
-            if random.random() < moon_probability:
+        max_moon_count = moon_max_count_map[size]
+        if moon_count is not None:
+            max_moon_count = moon_count
+        for j in range(max_moon_count):
+            if moon_count is not None or random.random() < moon_probability:
                 moon = get_planet(True, i, star_size, star_radius, star_luminosity, system_rotation, radius, tilt)
                 moon.number = j
                 moon.orbit = get_moon_orbit(radius, j)
@@ -501,13 +544,372 @@ def get_planet(is_moon, i, star_size, star_radius, star_luminosity, system_rotat
         0, type_name, surface,
         orbit, atmosphere, temperature, weather, tectonics, mass, radius, gravity, day, tilt,
         fuel_use, minerals, lifeforms,
-        moons, direction, initial_angle
+        moons, direction, initial_angle,
+        [], False, False, [], [], []
     )
 
 
-def main():
+def move_planet(planet, orbit):
+    temperature_scale = math.sqrt(planet.orbit / orbit)
+    planet.orbit = orbit
+    for world in [planet] + planet.moons:
+        world.temperature *= temperature_scale
+        world.lifeforms = get_planet_lifeforms(world.atmosphere, world.temperature)
+
+
+def overwrite_planet(system, number, type_name=None, orbit=None, moon_count=None, stats=None):
+    while len(system.planets) < number:
+        i = len(system.planets)
+        new_orbit = get_planet_orbit(system.radius, i)
+        if system.planets:
+            new_orbit = max(new_orbit, system.planets[-1].orbit * 1.5)
+        system.planets.append(
+            get_planet(False, i, system.size, system.radius, system.luminosity, system.rotation, orbit=new_orbit)
+        )
+
+    planet = system.planets[number - 1]
+    if type_name is not None:
+        if orbit is None:
+            orbit = planet.orbit
+        if moon_count is None:
+            moon_count = len(planet.moons)
+        planet = get_planet(
+            False, number - 1, system.size, system.radius, system.luminosity, system.rotation,
+            type_name=type_name, orbit=orbit, moon_count=moon_count, stats=stats
+        )
+        system.planets[number - 1] = planet
+
+    for i in range(number - 2, -1, -1):
+        if system.planets[i].orbit >= system.planets[i + 1].orbit:
+            move_planet(system.planets[i], system.planets[i + 1].orbit / 1.5)
+    for i in range(number, len(system.planets)):
+        if system.planets[i].orbit <= system.planets[i - 1].orbit:
+            move_planet(system.planets[i], system.planets[i - 1].orbit * 1.5)
+    return planet
+
+
+def overwrite_moon(system, planet_number, number, type_name=None, stats=None):
+    planet = overwrite_planet(system, planet_number)
+    while len(planet.moons) < number:
+        moon = get_planet(
+            True, planet_number - 1, system.size, system.radius, system.luminosity, system.rotation,
+            planet.radius, planet.tilt, orbit=planet.orbit
+        )
+        moon.orbit = get_moon_orbit(planet.radius, len(planet.moons))
+        planet.moons.append(moon)
+    moon = planet.moons[number - 1]
+    if type_name is not None:
+        orbit = moon.orbit
+        moon = get_planet(
+            True, planet_number - 1, system.size, system.radius, system.luminosity, system.rotation,
+            planet.radius, planet.tilt, type_name=type_name, orbit=planet.orbit, stats=stats
+        )
+        moon.orbit = orbit
+        planet.moons[number - 1] = moon
+    return moon
+
+
+def set_environment(planet, atmosphere, temperature, weather, tectonics):
+    planet.atmosphere = atmosphere
+    planet.temperature = temperature
+    planet.weather = weather
+    planet.tectonics = tectonics
+    planet.day = get_planet_day(weather, planet.mass)
+    planet.lifeforms = get_planet_lifeforms(atmosphere, temperature)
+
+
+def set_lifeforms(planet, life):
+    planet.lifeforms = []
+    for name, count in life:
+        lifeform_type = lifeform_type_map[name]
+        for _ in range(count):
+            planet.lifeforms.append(lifeform_type)
+
+
+def overwrite_sol(system, post_war):
+    system.temperature = 5772.0
+    system.radius = 1.0
+    system.luminosity = SOLAR_LUMINOSITY_W
+    system.mass = 1.0
+
+    planets = [
+        ('Metal', 0.39, 0.98, 0.38, 0, 438.15, 1, 3, 59, 3),
+        ('Primordial', 0.72, 0.95, 0.95, 90, 730.15, 8, 2, 243, 177),
+        ('Water', 1.0, 1, 1, 1, 295.15, 2, 2, 1, 23),
+        ('Dust', 1.52, 0.72, 0.53, 0.02, 220.15, 2, 2, 246 / 240, 24),
+        ('Gas Giant', 5.20, 0.24, 11.20, 1310.7, 130.15, 8, 1, 98 / 240, 3),
+        ('Gas Giant', 9.52, 0.13, 9.45, 1310.7, 76.15, 8, 1, 102 / 240, 27),
+        ('Gas Giant', 19.16, 0.21, 4.11, 1310.7, 56.15, 8, 1, 172 / 240, 98),
+        ('Gas Giant', 29.99, 0.28, 3.96, 1310.7, 44.15, 8, 1, 182 / 240, 30),
+        ('Pellucid', 39.37, 0.33, 0.18, 0, 38.15, 1, 1, 1533 / 240, 119),
+    ]
+    system.planets = []
+    for i, info in enumerate(planets):
+        type_name, orbit, density, radius, atmosphere, temperature, weather, tectonics, day, tilt = info
+        density *= EARTH_DENSITY_G_CM3
+        stats = density, radius, atmosphere, temperature, weather, tectonics, day, tilt
+        planet = get_planet(
+            False, i, system.size, system.radius, system.luminosity, system.rotation,
+            type_name=type_name, orbit=orbit, moon_count=0, stats=stats
+        )
+        planet.lifeforms = []
+        system.planets.append(planet)
+
+    moons = [
+        (3, 'Selenic', 0.6, 0.25, 0, 255.15, 1, 1, 29, 0),
+        (5, 'Radioactive', 0.69, 0.25, 0, 110.15, 1, 4, 390 / 240, 0),
+        (5, 'Halide', 0.54, 0.25, 0, 112.15, 1, 2, 840 / 240, 0),
+        (5, 'Cyanic', 0.35, 0.41, 0, 109.15, 1, 1, 1728 / 240, 0),
+        (5, 'Pellucid', 0.35, 0.38, 0, 106.15, 1, 2, 4008 / 240, 0),
+        (6, 'Alkali', 0.34, 0.40, 3.2, 95.15, 3, 2, 3816 / 240, 0),
+        (8, 'Vinylogous', 0.95, 0.27, 0.2, 57.15, 2, 1, 4300 / 240, 0),
+    ]
+    for info in moons:
+        number, type_name, density, radius, atmosphere, temperature, weather, tectonics, day, tilt = info
+        density *= EARTH_DENSITY_G_CM3
+        stats = density, radius, atmosphere, temperature, weather, tectonics, day, tilt
+        planet = system.planets[number - 1]
+        moon = overwrite_moon(system, number, len(planet.moons) + 1, type_name, stats)
+        moon.lifeforms = []
+
+    earth = system.planets[2]
+    earth.inhabitants = ['Human']
+    earth.shielded = post_war
+    earth.starbase = post_war
+    moon = earth.moons[0]
+    moon.sites = ['Hierarchy Moon Base'] if post_war else ['Human Moon Base']
+    if post_war:
+        set_lifeforms(moon, [('Brainbox Bulldozers', 10)])
+        system.planets[8].encounters = ['Fwiffo']
+        system.encounters = ['Earthguard']
+
+
+planet_overwrite_map = {
+    'Eta Vulpeculae': (2, 'Telluric', 2.04, None),
+    'Arcturus': (1, 'Redux', 0.39, 1),
+    'Procyon': (2, 'Sapphire', None, 0),
+    'Vela': (1, 'Water', 1.15, None),
+    'Zeta Persei': (1, 'Dust', 0.5, 0),
+    'Alpha Tauri': (1, 'Primordial', 2.04, None),
+    'Beta Brahe': (1, 'Shattered', 0.8, None),
+    'Gamma Brahe': (1, 'Shattered', 0.8, None),
+    'Beta Copernicus': (1, 'Shattered', 0.8, None),
+    'Gamma Scorpii': (1, 'Shattered', 0.8, None),
+    'Epsilon Scorpii': (1, 'Shattered', 0.8, None),
+    'Gamma Vulpeculae': (1, 'Water', 1.56, 0),
+    'Beta Orionis': (1, 'Telluric', 2.04, None),
+    'Gamma Krueger': (1, 'Water', 1.04, 1),
+    'Beta Corvi': (4, 'Gas Giant', None, 1),
+    'Epsilon Gruis': (1, 'Water', 11.5, 1),
+    'Beta Librae': (1, 'Water', 1.52, 2),
+    'Betelgeuse': (1, 'Water', None, 0),
+    'Zeta Draconis': (1, 'Primordial', 0.65, None),
+    'Delta Draconis': (1, 'Water', 0.98, 0),
+    'Organon': (1, 'Telluric', 2.03, 1),
+    'Beta Aquarii': (1, 'Water', 1.74, 1),
+    'Alpha Cerenkov': (1, 'Redux', 2.12, None),
+    'Beta Luyten': (1, 'Redux', 0.42, 1),
+    'Delta Lyncis': (1, 'Water', 1.10, 0),
+    'Gamma Serpentis': (1, 'Water', 1.06, 1),
+    'Alpha Tucanae': (1, 'Redux', 1.38, 1),
+}
+
+rainbow_systems = [
+    'Alpha Andromedae',
+    'Gamma Aquarii',
+    'Epsilon Draconis',
+    'Groombridge',
+    'Gamma Kepler',
+    'Beta Leporis',
+    'Epsilon Lipi',
+    'Beta Pegasi',
+    'Gamma Reticuli',
+    'Zeta Sextanis',
+]
+
+melnorme_systems = [
+    'Alpha Apodis',
+    'Alpha Aquilae',
+    'Beta Arae',
+    'Alpha Centauri',
+    'Alpha Eridani',
+    'Alpha Illuminati',
+    'Alpha Octantis',
+    'Alpha Vulpeculae',
+    'Zeeman',
+]
+
+homeworld_map = {
+    'Beta Aquarii': 'Utwig',
+    'Delta Draconis': 'Thraddash',
+    'Gamma Krueger': 'Pkunk',
+    'Beta Librae': 'Supox',
+    'Beta Luyten': 'VUX',
+    'Beta Orionis': 'Umgah',
+    'Zeta Persei': 'Druuge',
+    'Epsilon Scorpii': 'Mycon',
+    'Gamma Serpentis': 'Yehat',
+    'Alpha Tauri': 'Ilwrath',
+    'Alpha Tucanae': 'Zoq-Fot-Pik',
+}
+
+artifact_map = {
+    'Beta Brahe': 'Sun Device',
+    'Gamma Brahe': 'Mycon Egg Case',
+    'Beta Copernicus': 'Mycon Egg Case',
+    'Zeta Draconis': 'Aqua Helix',
+    'Gamma Krueger': 'Clear Spindle',
+    'Zeta Persei': 'Rosy Sphere',
+    'Gamma Scorpii': 'Mycon Egg Case',
+}
+
+
+def overwrite_systems(systems, post_war):
+    state = random.getstate()
+    for system in systems:
+        name = system.name
+        seed_x = round(float(system.x) * 10)
+        seed_y = round(float(system.y) * 10)
+        random.seed(65536 * seed_y + seed_x)
+
+        if name == 'Sol':
+            overwrite_sol(system, post_war)
+            continue
+
+        if name in planet_overwrite_map:
+            number, type_name, orbit, moon_count = planet_overwrite_map[name]
+            planet = overwrite_planet(system, number, type_name, orbit, moon_count)
+            if planet.type_name == 'Shattered':
+                planet.moons = planet.moons[:2]
+
+        if name in rainbow_systems:
+            overwrite_planet(system, 1, 'Rainbow', 0.5, 0)
+
+        if name in homeworld_map:
+            system.planets[0].inhabitants = [homeworld_map[name]]
+
+        if name in artifact_map:
+            system.planets[0].artifacts = [artifact_map[name]]
+
+        if name == 'Delta Gorno':
+            if post_war:
+                system.planets = []
+                for number in range(1, 7):
+                    overwrite_planet(system, number, 'Selenic' if number <= 3 else 'Metal', moon_count=0)
+                system.encounters = ['Tanaka']
+            else:
+                planet = overwrite_planet(system, 1, 'Water')
+                set_environment(planet, 1.0, 295.15, 2, 2)
+                planet.inhabitants = ['Shofixti']
+        elif name == 'Epsilon Gruis':
+            system.planets = system.planets[:1]
+            planet = system.planets[0]
+            planet.mass *= (1.2 / planet.radius) ** 3
+            planet.radius = 1.2
+            planet.gravity = planet.mass / planet.radius ** 2
+            planet.fuel_use = get_planet_fuel_use(planet.type_name, planet.radius, planet.mass)
+            set_environment(planet, planet.atmosphere, 304.15, 1, 1)
+            set_lifeforms(planet, [('Evil One', 32)])
+            moon = overwrite_moon(system, 1, 1, 'Pellucid')
+            set_environment(moon, moon.atmosphere, 301.15, 1, 1)
+            moon.lifeforms = []
+            moon.inhabitants = ['Spathi']
+        elif name == 'Vela':
+            planet = system.planets[0]
+            set_environment(planet, 0.98, 301.15, 1, 1)
+            planet.sites = ['Precursor Factory']
+            planet.inhabitants = ['Human'] if post_war else []
+            planet.shielded = post_war
+        elif name == 'Betelgeuse':
+            planet = system.planets[0]
+            set_environment(planet, 0.9, 292.15, 1, 1)
+            planet.inhabitants = ['Syreen'] if post_war else []
+            planet.shielded = post_war
+            planet.starbase = post_war
+        elif name == 'Procyon':
+            planet = system.planets[1]
+            planet.inhabitants = ['Chenjesu', 'Mmrnmhrm'] if post_war else ['Chenjesu']
+            planet.shielded = post_war
+            planet.starbase = post_war
+        elif name == 'Eta Vulpeculae':
+            planet = system.planets[1]
+            set_environment(planet, 1.44, 301.15, 2, 2)
+            planet.inhabitants = [] if post_war else ['Androsynth']
+            planet.sites = ['Androsynth Ruins'] if post_war else []
+        elif name == 'Arcturus':
+            planet = system.planets[0]
+            set_environment(planet, planet.atmosphere, planet.temperature, 1, 1)
+            planet.inhabitants = [] if post_war else ['Burvixese']
+            planet.sites = ['Burvixese Ruins'] if post_war else []
+            moon = overwrite_moon(system, 1, 1, 'Selenic')
+            moon.artifacts = ['Burvixese HyperWave Caster'] if post_war else []
+        elif name == 'Gamma Vulpeculae':
+            system.planets[0].inhabitants = ['Orz'] if post_war else []
+        elif name == 'Beta Corvi':
+            system.planets[3].inhabitants = ['Slylandro']
+            system.encounters = ['Slylandro Probes'] if post_war else []
+        elif name == 'Alpha Tauri':
+            planet = system.planets[0]
+            set_environment(planet, planet.atmosphere, planet.temperature, 3, 4)
+        elif name == 'Beta Orionis':
+            planet = system.planets[0]
+            set_environment(planet, planet.atmosphere, planet.temperature, 1, planet.tectonics)
+        elif name == 'Beta Aquarii':
+            planet = system.planets[0]
+            set_environment(planet, planet.atmosphere, planet.temperature, 2, 2)
+        elif name == 'Epsilon Camelopardalis':
+            moon = overwrite_moon(system, 1, 1)
+            moon.sites = ['Syreen Vault'] if post_war else []
+            moon.encounters = ['Impounded Syreen Fleet'] if post_war else []
+        elif name == 'Alpha Pavonis':
+            planet = overwrite_planet(system, 7)
+            if planet.type_name == 'Gas Giant':
+                planet = overwrite_planet(system, 7, get_moon_type().name)
+            planet.sites = ['Ur-Quan Dreadnought Wreck'] if post_war else []
+            planet.artifacts = ['Warp Pod'] if post_war else []
+        elif name == 'Delta Crateris':
+            planet = overwrite_planet(system, 5)
+            if post_war:
+                planet.moons = []
+                planet.encounters = ['Sa-Matra', 'Ur-Quan Guard', 'Kohr-Ah Guard']
+        elif name == 'Alpha Cerenkov':
+            planet = system.planets[0]
+            set_environment(planet, planet.atmosphere, planet.temperature, 3, 1)
+            if post_war:
+                planet.inhabitants = ['VUX']
+                planet.sites = ['ZEX Menagerie']
+                planet.encounters = ['Admiral ZEX']
+                planet.artifacts = ['Shofixti Maidens']
+                set_lifeforms(planet, [('Carousel Beast', 4), ('Amorphous Trandicula', 4), ('Penguin Cyclops', 4)])
+        elif name == 'Delta Lyncis':
+            planet = system.planets[0]
+            set_environment(planet, planet.atmosphere, planet.temperature, 3, 1)
+            set_lifeforms(planet, [('ZEX\'s Beauty', 1), ('Whackin\' Bush', 5), ('Glowing Medusa', 5)])
+        elif name == 'Organon':
+            set_environment(system.planets[0], 2.0, 308.15, 4, 2)
+        elif name == 'Zeta Hyades':
+            moon = overwrite_moon(system, 6, 2)
+            moon.artifacts = ['Utwig Bomb']
+        elif name == 'Delta Vulpeculae':
+            moon = overwrite_moon(system, 2, 3, 'Treasure')
+            moon.artifacts = ['Taalo Shield']
+
+        if post_war:
+            if name in melnorme_systems:
+                system.encounters = ['Melnorme Trader']
+            elif name == 'Rigel':
+                system.encounters = ['Zoq-Fot-Pik Scout']
+            elif name == 'Beta Orionis':
+                system.planets[0].encounters = ['Talking Pet']
+            elif name == 'Beta Librae':
+                system.planets[0].artifacts = ['Broken Ultron']
+
+    random.setstate(state)
+
+
+def main(post_war):
     # Mineral types
-    with open('raw_minerals.txt') as r:
+    with open('raw_minerals.txt') as r, open('minerals.txt', 'w') as w:
         lines = r.readlines()
         for line in lines:
             line = line.rstrip()
@@ -515,11 +917,13 @@ def main():
                 parts = line.split('\t')
                 name = parts[0]
                 category = parts[1].split('.png ')[1]
+                value = mineral_value_map[category]
                 density = int(parts[3])
-                mineral_types[name] = MineralType(name, category, mineral_value_map[category], density)
+                mineral_types[name] = MineralType(name, category, value, density)
+                w.write(f'{name}&&{category}&&{value}&&{density}\n')
 
     # Lifeform types
-    with open('raw_lifeforms.txt') as r:
+    with open('raw_lifeforms.txt') as r, open('lifeforms.txt', 'w') as w:
         lines = r.readlines()
         for line in lines:
             line = line.rstrip()
@@ -532,7 +936,10 @@ def main():
                 health = int(parts[5])
                 speed = lifeform_speed_map[parts[6]]
                 danger = lifeform_danger_map[parts[7]]
-                lifeform_types.append(LifeformType(name, behaviour, intelligence, value, health, speed, danger))
+                lifeform_type = LifeformType(name, behaviour, intelligence, value, health, speed, danger)
+                lifeform_types.append(lifeform_type)
+                lifeform_type_map[name] = lifeform_type
+                w.write(f'{name}&&{behaviour}&&{intelligence}&&{value}&&{health}&&{speed}&&{danger}\n')
 
     # Planet types
     with open('raw_planets.txt') as r:
@@ -549,10 +956,13 @@ def main():
                 density, weather = parts[4].split(', ')
                 density, weather = planet_density_map[density], planet_weather_map[weather]
                 minerals = parse_planet_minerals(parts[5])
-                planet_types.append(PlanetType(name, size, surface, color, tectonics, density, weather, minerals))
+                planet_type = PlanetType(name, size, surface, color, tectonics, density, weather, minerals)
+                planet_types.append(planet_type)
+                planet_type_map[name] = planet_type
 
     # Systems
-    with open('raw_stars.txt') as r, open('systems.txt', 'w') as w:
+    systems = []
+    with open('raw_stars.txt') as r:
         lines = r.readlines()
         for line in lines:
             line = line.rstrip()
@@ -582,16 +992,23 @@ def main():
                                     get_planet(False, i, star_size, star_radius, star_luminosity, system_rotation)
                                 )
 
-                        for i, planet in enumerate(planets):
-                            planet.number = i + 1
-                            for j, moon in enumerate(planet.moons):
-                                moon.number = j + 1
+                        systems.append(
+                            SystemData(star_name, star_x, star_y, star_color, star_temperature, star_size,
+                                       star_radius, star_luminosity, star_mass, system_rotation, planets, [])
+                        )
 
-                        planets = '||'.join([planet_str(p, False) for p in planets])
-
-                        w.write(f'{star_name}&&{star_x}&&{star_y}&&'
-                                f'{star_color}&&{star_temperature}&&{star_size}&&{star_radius}&&{star_luminosity}&&'
-                                f'{star_mass}&&{planets}\n')
+    overwrite_systems(systems, post_war)
+    with open('systems.txt', 'w') as w:
+        for system in systems:
+            for i, planet in enumerate(system.planets):
+                planet.number = i + 1
+                for j, moon in enumerate(planet.moons):
+                    moon.number = j + 1
+            planets = '||'.join([planet_str(p, False) for p in system.planets])
+            encounters = ';;'.join(system.encounters)
+            w.write(f'{system.name}&&{system.x}&&{system.y}&&'
+                    f'{system.color}&&{system.temperature}&&{system.size}&&{system.radius}&&{system.luminosity}&&'
+                    f'{system.mass}&&{planets}&&{encounters}\n')
 
     # Ships
     with open('raw_ships.txt') as r, open('ships.txt', 'w') as w:
@@ -635,4 +1052,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    main(False)
