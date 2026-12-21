@@ -454,7 +454,7 @@ Sextanis	Delta	Green	Dwarf	487.3 : 096.8
 Sextanis	Epsilon	Blue	Dwarf	477.0 : 089.5
 Sextanis	Zeta	Orange	Dwarf	468.1 : 091.6	Rainbow World
 Sirius		White	Giant	180.6 : 150.7
-Sol		Yellow	Dwarf	175.2 : 145.0	Human Homeworld (planet III); slave shield, starbase and Earthguard in 2155
+Sol		Yellow	Dwarf	175.2 : 145.0	Earthling Homeworld (planet III); slave shield, starbase and Earthguard in 2155
 Squidi	Alpha	Green	Dwarf	214.5 : 391.6
 Squidi	Beta	Orange	Dwarf	206.2 : 399.1
 Squidi	Gamma	Red	Dwarf	214.5 : 420.8
@@ -475,7 +475,7 @@ Tucanae	Beta	Orange	Dwarf	393.7 : 562.5
 Tucanae	Gamma	Red	Dwarf	408.3 : 551.3
 Unknown		Green		043.8 : 637.2	QuasiSpace portal
 Vega		Red	Dwarf	033.3 : 975.0
-Vela		Yellow	Dwarf	334.5 : 193.1	Planet I; unpopulated before 2134, Human colony in 2155
+Vela		Yellow	Dwarf	334.5 : 193.1	Planet I; unpopulated before 2134, Earthling colony in 2155
 Velorum	Alpha	Blue	Dwarf	086.0 : 406.5
 Velorum	Beta	Orange	Dwarf	092.6 : 397.2
 Virginis	Alpha	Green	Dwarf	029.1 : 325.0

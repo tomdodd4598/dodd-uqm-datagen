@@ -673,11 +673,11 @@ def overwrite_sol(system, post_war):
         moon.lifeforms = []
 
     earth = system.planets[2]
-    earth.inhabitants = ['Human']
+    earth.inhabitants = ['Earthling']
     earth.shielded = post_war
     earth.starbase = post_war
     moon = earth.moons[0]
-    moon.sites = ['Hierarchy Moon Base'] if post_war else ['Human Moon Base']
+    moon.sites = ['Hierarchy Moon Base'] if post_war else ['Earthling Moon Base']
     if post_war:
         set_lifeforms(moon, [('Brainbox Bulldozers', 10)])
         system.planets[8].encounters = ['Fwiffo']
@@ -818,7 +818,7 @@ def overwrite_systems(systems, post_war):
             planet = system.planets[0]
             set_environment(planet, 0.98, 301.15, 1, 1)
             planet.sites = ['Precursor Factory']
-            planet.inhabitants = ['Human'] if post_war else []
+            planet.inhabitants = ['Earthling'] if post_war else []
             planet.shielded = post_war
         elif name == 'Betelgeuse':
             planet = system.planets[0]
@@ -1009,6 +1009,16 @@ def main(post_war):
             w.write(f'{system.name}&&{system.x}&&{system.y}&&'
                     f'{system.color}&&{system.temperature}&&{system.size}&&{system.radius}&&{system.luminosity}&&'
                     f'{system.mass}&&{planets}&&{encounters}\n')
+
+    # Races
+    raw_races = 'raw_races_2155.txt' if post_war else 'raw_races_2134.txt'
+    with open(raw_races) as r, open('races.txt', 'w') as w:
+        lines = r.readlines()
+        for line in lines:
+            line = line.rstrip()
+            if line:
+                name, side, ship, x, y, radius = line.split('\t')
+                w.write(f'{name}&&{side}&&{ship}&&{x}&&{y}&&{radius}\n')
 
     # Ships
     with open('raw_ships.txt') as r, open('ships.txt', 'w') as w:
