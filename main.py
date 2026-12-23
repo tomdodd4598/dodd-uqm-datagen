@@ -942,7 +942,7 @@ def main(post_war):
                 w.write(f'{name}&&{behaviour}&&{intelligence}&&{value}&&{health}&&{speed}&&{danger}\n')
 
     # Planet types
-    with open('raw_planets.txt') as r:
+    with open('raw_planets.txt') as r, open('planets.txt', 'w') as w:
         lines = r.readlines()
         for line in lines:
             line = line.rstrip()
@@ -951,7 +951,8 @@ def main(post_war):
                 name = parts[0]
                 size, surface = parts[1].split(', ')
                 size, surface = planet_size_map[size], planet_surface_map[surface]
-                color = planet_color_map[parts[2]]
+                color_name = parts[2]
+                color = planet_color_map[color_name]
                 tectonics = planet_tectonics_map[parts[3]]
                 density, weather = parts[4].split(', ')
                 density, weather = planet_density_map[density], planet_weather_map[weather]
@@ -959,6 +960,13 @@ def main(post_war):
                 planet_type = PlanetType(name, size, surface, color, tectonics, density, weather, minerals)
                 planet_types.append(planet_type)
                 planet_type_map[name] = planet_type
+                mineral_info = []
+                for mineral_type, quantity, quality in minerals:
+                    mineral_info.append(f'{mineral_type.name},{quantity[0]},{quantity[1]},{quality[0]},{quality[1]}')
+                mineral_info = ';;'.join(mineral_info)
+                w.write(f'{name}&&{size}&&{surface}&&{color_name}&&'
+                        f'{tectonics[0]},{tectonics[1]}&&{density[0]},{density[1]}&&'
+                        f'{weather[0]},{weather[1]}&&{mineral_info}\n')
 
     # Systems
     systems = []
@@ -1011,7 +1019,7 @@ def main(post_war):
                     f'{system.mass}&&{planets}&&{encounters}\n')
 
     # Races
-    raw_races = 'raw_races_2155.txt' if post_war else 'raw_races_2134.txt'
+    raw_races = 'raw_races_post_war.txt' if post_war else 'raw_races.txt'
     with open(raw_races) as r, open('races.txt', 'w') as w:
         lines = r.readlines()
         for line in lines:
