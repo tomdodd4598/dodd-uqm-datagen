@@ -252,7 +252,7 @@ def get_star_luminosity(temperature, radius):
 def get_star_mass(luminosity):
     solar_luminosity = luminosity / SOLAR_LUMINOSITY_W
     return 0.772551 * solar_luminosity ** 0.3 + 0.0000503279 * math.sqrt(solar_luminosity) +\
-        3.125e-5 * solar_luminosity * math.tanh(1.0e-7 * solar_luminosity)
+        3.125e-5 * solar_luminosity * math.tanh(1e-7 * solar_luminosity)
 
 
 system_planet_max_count_map = {
@@ -423,7 +423,7 @@ class PlanetData:
     radius: float  # Earth radii
     gravity: float  # Relative to EARTH_SURFACE_GRAVITY_M_S2
     day: float  # Earth days
-    tilt: int  # Degrees
+    tilt: float  # Degrees
     fuel_use: float
     minerals: list
     lifeforms: list
@@ -631,45 +631,58 @@ def overwrite_sol(system, post_war):
     system.radius = 1.0
     system.luminosity = SOLAR_LUMINOSITY_W
     system.mass = 1.0
+    earth_radius_km = EARTH_RADIUS_M / 1000.0
+    gas_pressure = 1e5
 
+    # Orbits in AU, masses in kg, radii in km, pressures in Pa, day lengths in hours
     planets = [
-        ('Metal', 0.39, 0.98, 0.38, 0, 438.15, 1, 3, 59, 3),
-        ('Primordial', 0.72, 0.95, 0.95, 90, 730.15, 8, 2, 243, 177),
-        ('Water', 1.0, 1, 1, 1, 295.15, 2, 2, 1, 23),
-        ('Dust', 1.52, 0.72, 0.53, 0.02, 220.15, 2, 2, 246 / 240, 24),
-        ('Gas Giant', 5.20, 0.24, 11.20, 1310.7, 130.15, 8, 1, 98 / 240, 3),
-        ('Gas Giant', 9.52, 0.13, 9.45, 1310.7, 76.15, 8, 1, 102 / 240, 27),
-        ('Gas Giant', 19.16, 0.21, 4.11, 1310.7, 56.15, 8, 1, 172 / 240, 98),
-        ('Gas Giant', 29.99, 0.28, 3.96, 1310.7, 44.15, 8, 1, 182 / 240, 30),
-        ('Pellucid', 39.37, 0.33, 0.18, 0, 38.15, 1, 1, 1533 / 240, 119),
+        ('Metal', 0.38709893, 3.301e23, 2439.7, 5e-10, 440.0, 1, 3, 4222.6, 0.034),
+        ('Primordial', 0.72333199, 4.8673e24, 6051.8, 9.2e6, 737.0, 8, 2, 2802.0, 177.36),
+        ('Water', 1.00000011, 5.9722e24, 6371.0, 101400.0, 288.0, 2, 2, 24.0, 23.44),
+        ('Dust', 1.52366231, 6.4169e23, 3389.5, 636.0, 214.0, 2, 2, 24.6597, 25.19),
+        ('Gas Giant', 5.20336301, 1.89813e27, 69911.0, gas_pressure, 165.0, 8, 1, 9.9259, 3.13),
+        ('Gas Giant', 9.53707032, 5.6832e26, 58232.0, gas_pressure, 134.0, 8, 1, 10.656, 26.73),
+        ('Gas Giant', 19.19126393, 8.6811e25, 25362.0, gas_pressure, 76.0, 8, 1, 17.24, 97.77),
+        ('Gas Giant', 30.06896348, 1.02409e26, 24622.0, gas_pressure, 72.0, 8, 1, 16.11, 28.32),
+        ('Pellucid', 39.48168677, 1.303e22, 1188.3, 1.3, 44.0, 1, 1, 153.2820, 119.51),
     ]
     system.planets = []
     for i, info in enumerate(planets):
-        type_name, orbit, density, radius, atmosphere, temperature, weather, tectonics, day, tilt = info
-        density *= EARTH_DENSITY_G_CM3
+        type_name, orbit, mass_kg, radius_km, pressure, temperature, weather, tectonics, hours, tilt = info
+        radius = radius_km / earth_radius_km
+        density = (mass_kg / EARTH_MASS_KG) * EARTH_DENSITY_G_CM3 / radius ** 3
+        atmosphere = pressure / PA_PER_ATM
+        day = hours / 24.0
         stats = density, radius, atmosphere, temperature, weather, tectonics, day, tilt
         planet = get_planet(
             False, i, system.size, system.radius, system.luminosity, system.rotation,
             type_name=type_name, orbit=orbit, moon_count=0, stats=stats
         )
         planet.lifeforms = []
+        planet.direction = system.rotation
         system.planets.append(planet)
 
+    planet_years = {3: 365.256, 5: 4332.589, 6: 10755.699, 8: 60189.018}
     moons = [
-        (3, 'Selenic', 0.6, 0.25, 0, 255.15, 1, 1, 29, 0),
-        (5, 'Radioactive', 0.69, 0.25, 0, 110.15, 1, 4, 390 / 240, 0),
-        (5, 'Halide', 0.54, 0.25, 0, 112.15, 1, 2, 840 / 240, 0),
-        (5, 'Cyanic', 0.35, 0.41, 0, 109.15, 1, 1, 1728 / 240, 0),
-        (5, 'Pellucid', 0.35, 0.38, 0, 106.15, 1, 2, 4008 / 240, 0),
-        (6, 'Alkali', 0.34, 0.40, 3.2, 95.15, 3, 2, 3816 / 240, 0),
-        (8, 'Vinylogous', 0.95, 0.27, 0.2, 57.15, 2, 1, 4300 / 240, 0),
+        (3, 'Selenic', 384400.0, 7.346e22, 1737.4, 3e-10, 253.15, 1, 1, 27.3217, 6.68),
+        (5, 'Radioactive', 421800.0, 8.932e22, 1821.5, 3.3e-5, 110.0, 1, 4, 1.769138, 0.0),
+        (5, 'Halide', 671100.0, 4.8e22, 1560.8, 1e-7, 102.0, 1, 2, 3.551181, 0.1),
+        (5, 'Cyanic', 1070400.0, 1.4819e23, 2631.2, 1e-6, 110.0, 1, 1, 7.154553, 0.0),
+        (5, 'Pellucid', 1882700.0, 1.0759e23, 2410.3, 7.5e-7, 134.0, 1, 2, 16.689017, 0.0),
+        (6, 'Alkali', 1221870.0, 1.3455e23, 2574.73, 146700.0, 93.65, 3, 2, 15.945421, 0.3),
+        (8, 'Vinylogous', 354760.0, 2.14e22, 1353.4, 1.4, 38.0, 2, 1, -5.876854, 0.0),
     ]
     for info in moons:
-        number, type_name, density, radius, atmosphere, temperature, weather, tectonics, day, tilt = info
-        density *= EARTH_DENSITY_G_CM3
+        number, type_name, orbit_km, mass_kg, radius_km, pressure, temperature, weather, tectonics, rotation, tilt = info
+        radius = radius_km / earth_radius_km
+        density = (mass_kg / EARTH_MASS_KG) * EARTH_DENSITY_G_CM3 / radius ** 3
+        atmosphere = pressure / PA_PER_ATM
+        day = abs(1.0 / (1.0 / rotation - 1.0 / planet_years[number]))
         stats = density, radius, atmosphere, temperature, weather, tectonics, day, tilt
         planet = system.planets[number - 1]
         moon = overwrite_moon(system, number, len(planet.moons) + 1, type_name, stats)
+        moon.orbit = orbit_km / earth_radius_km
+        moon.direction = -system.rotation if rotation < 0.0 else system.rotation
         moon.lifeforms = []
 
     earth = system.planets[2]
