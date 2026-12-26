@@ -1,0 +1,652 @@
+{
+	"Hydrogen": {
+		"category": "Common",
+		"value": 1,
+		"density": 70
+	},
+	"Helium": {
+		"category": "Common",
+		"value": 1,
+		"density": 125
+	},
+	"Lithium": {
+		"category": "Common",
+		"value": 1,
+		"density": 535
+	},
+	"Beryllium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 1850
+	},
+	"Boron": {
+		"category": "Common",
+		"value": 1,
+		"density": 2460
+	},
+	"Carbon": {
+		"category": "Common",
+		"value": 1,
+		"density": 2260
+	},
+	"Nitrogen": {
+		"category": "Common",
+		"value": 1,
+		"density": 805
+	},
+	"Oxygen": {
+		"category": "Corrosive",
+		"value": 2,
+		"density": 1140
+	},
+	"Fluorine": {
+		"category": "Corrosive",
+		"value": 2,
+		"density": 1505
+	},
+	"Neon": {
+		"category": "Noble Gas",
+		"value": 4,
+		"density": 1205
+	},
+	"Sodium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 970
+	},
+	"Magnesium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 1740
+	},
+	"Aluminum": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 2700
+	},
+	"Silicon": {
+		"category": "Common",
+		"value": 1,
+		"density": 2330
+	},
+	"Phosphorus": {
+		"category": "Common",
+		"value": 1,
+		"density": 1825
+	},
+	"Sulfur": {
+		"category": "Corrosive",
+		"value": 2,
+		"density": 1960
+	},
+	"Chlorine": {
+		"category": "Corrosive",
+		"value": 2,
+		"density": 1470
+	},
+	"Argon": {
+		"category": "Noble Gas",
+		"value": 4,
+		"density": 1400
+	},
+	"Potassium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 855
+	},
+	"Calcium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 1550
+	},
+	"Scandium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 2985
+	},
+	"Titanium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 4505
+	},
+	"Vanadium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 6110
+	},
+	"Chromium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 7190
+	},
+	"Manganese": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 7470
+	},
+	"Iron": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 7875
+	},
+	"Cobalt": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 8900
+	},
+	"Nickel": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 8910
+	},
+	"Copper": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 8960
+	},
+	"Zinc": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 7140
+	},
+	"Gallium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 5905
+	},
+	"Germanium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 5325
+	},
+	"Arsenic": {
+		"category": "Common",
+		"value": 1,
+		"density": 5725
+	},
+	"Selenium": {
+		"category": "Common",
+		"value": 1,
+		"density": 4820
+	},
+	"Bromine": {
+		"category": "Corrosive",
+		"value": 2,
+		"density": 3120
+	},
+	"Krypton": {
+		"category": "Noble Gas",
+		"value": 4,
+		"density": 2415
+	},
+	"Rubidium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 1530
+	},
+	"Strontium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 2630
+	},
+	"Yttrium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 4470
+	},
+	"Zirconium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 6510
+	},
+	"Niobium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 8570
+	},
+	"Molybdenum": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 10280
+	},
+	"Technetium": {
+		"category": "Radioactive",
+		"value": 8,
+		"density": 11500
+	},
+	"Ruthenium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 12370
+	},
+	"Rhodium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 12450
+	},
+	"Palladium": {
+		"category": "Precious",
+		"value": 6,
+		"density": 12025
+	},
+	"Silver": {
+		"category": "Precious",
+		"value": 6,
+		"density": 10490
+	},
+	"Cadmium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 8650
+	},
+	"Indium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 7310
+	},
+	"Tin": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 7310
+	},
+	"Antimony": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 6695
+	},
+	"Tellurium": {
+		"category": "Common",
+		"value": 1,
+		"density": 6240
+	},
+	"Iodine": {
+		"category": "Corrosive",
+		"value": 2,
+		"density": 4940
+	},
+	"Xenon": {
+		"category": "Noble Gas",
+		"value": 4,
+		"density": 3100
+	},
+	"Cesium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 1880
+	},
+	"Barium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 3510
+	},
+	"Lanthanum": {
+		"category": "Rare Earth",
+		"value": 5,
+		"density": 6145
+	},
+	"Cerium": {
+		"category": "Rare Earth",
+		"value": 5,
+		"density": 6690
+	},
+	"Praseodymium": {
+		"category": "Rare Earth",
+		"value": 5,
+		"density": 6640
+	},
+	"Neodymium": {
+		"category": "Rare Earth",
+		"value": 5,
+		"density": 7010
+	},
+	"Promethium": {
+		"category": "Radioactive",
+		"value": 8,
+		"density": 7265
+	},
+	"Samarium": {
+		"category": "Rare Earth",
+		"value": 5,
+		"density": 7355
+	},
+	"Europium": {
+		"category": "Rare Earth",
+		"value": 5,
+		"density": 5245
+	},
+	"Gadolinium": {
+		"category": "Rare Earth",
+		"value": 5,
+		"density": 7900
+	},
+	"Terbium": {
+		"category": "Rare Earth",
+		"value": 5,
+		"density": 8220
+	},
+	"Dyprosium": {
+		"category": "Rare Earth",
+		"value": 5,
+		"density": 8550
+	},
+	"Holmium": {
+		"category": "Rare Earth",
+		"value": 5,
+		"density": 8795
+	},
+	"Erbium": {
+		"category": "Rare Earth",
+		"value": 5,
+		"density": 9065
+	},
+	"Thulium": {
+		"category": "Rare Earth",
+		"value": 5,
+		"density": 9320
+	},
+	"Ytterbium": {
+		"category": "Rare Earth",
+		"value": 5,
+		"density": 6570
+	},
+	"Lutetium": {
+		"category": "Rare Earth",
+		"value": 5,
+		"density": 9840
+	},
+	"Hafnium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 13310
+	},
+	"Tantalum": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 16650
+	},
+	"Tungsten": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 19250
+	},
+	"Rhenium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 21020
+	},
+	"Osmium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 22590
+	},
+	"Iridium": {
+		"category": "Precious",
+		"value": 6,
+		"density": 22560
+	},
+	"Platinum": {
+		"category": "Precious",
+		"value": 6,
+		"density": 21450
+	},
+	"Gold": {
+		"category": "Precious",
+		"value": 6,
+		"density": 19300
+	},
+	"Mercury": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 13535
+	},
+	"Thallium": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 11850
+	},
+	"Lead": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 11340
+	},
+	"Bismuth": {
+		"category": "Base Metal",
+		"value": 3,
+		"density": 9780
+	},
+	"Polonium": {
+		"category": "Radioactive",
+		"value": 8,
+		"density": 9195
+	},
+	"Astatine": {
+		"category": "Radioactive",
+		"value": 8,
+		"density": 6400
+	},
+	"Radon": {
+		"category": "Radioactive",
+		"value": 8,
+		"density": 4400
+	},
+	"Francium": {
+		"category": "Radioactive",
+		"value": 8,
+		"density": 2690
+	},
+	"Radium": {
+		"category": "Radioactive",
+		"value": 8,
+		"density": 5250
+	},
+	"Actinium": {
+		"category": "Radioactive",
+		"value": 8,
+		"density": 10070
+	},
+	"Thorium": {
+		"category": "Radioactive",
+		"value": 8,
+		"density": 11725
+	},
+	"Protactinium": {
+		"category": "Radioactive",
+		"value": 8,
+		"density": 15370
+	},
+	"Uranium": {
+		"category": "Radioactive",
+		"value": 8,
+		"density": 19050
+	},
+	"Neptunium": {
+		"category": "Radioactive",
+		"value": 8,
+		"density": 20450
+	},
+	"Plutonium": {
+		"category": "Radioactive",
+		"value": 8,
+		"density": 19815
+	},
+	"Ozone": {
+		"category": "Common",
+		"value": 1,
+		"density": 1355
+	},
+	"Free Radicals": {
+		"category": "Common",
+		"value": 1,
+		"density": 1445
+	},
+	"Carbon Dioxide": {
+		"category": "Common",
+		"value": 1,
+		"density": 1100
+	},
+	"Carbon Monoxide": {
+		"category": "Common",
+		"value": 1,
+		"density": 790
+	},
+	"Ammonia": {
+		"category": "Common",
+		"value": 1,
+		"density": 680
+	},
+	"Methane": {
+		"category": "Common",
+		"value": 1,
+		"density": 425
+	},
+	"Nitric Acid": {
+		"category": "Common",
+		"value": 1,
+		"density": 1510
+	},
+	"Sulfuric Acid": {
+		"category": "Common",
+		"value": 1,
+		"density": 1830
+	},
+	"Hydrochloric Acid": {
+		"category": "Common",
+		"value": 1,
+		"density": 1200
+	},
+	"Formic Acid": {
+		"category": "Common",
+		"value": 1,
+		"density": 1220
+	},
+	"Phosphoric Acid": {
+		"category": "Common",
+		"value": 1,
+		"density": 1880
+	},
+	"Hydrogen Cyanide": {
+		"category": "Common",
+		"value": 1,
+		"density": 685
+	},
+	"Formaldehyde": {
+		"category": "Common",
+		"value": 1,
+		"density": 815
+	},
+	"Cyanoacetylene": {
+		"category": "Common",
+		"value": 1,
+		"density": 855
+	},
+	"Methanol": {
+		"category": "Common",
+		"value": 1,
+		"density": 790
+	},
+	"Ethanol": {
+		"category": "Common",
+		"value": 1,
+		"density": 790
+	},
+	"Silicon Monoxide": {
+		"category": "Common",
+		"value": 1,
+		"density": 2130
+	},
+	"Titanium Oxides": {
+		"category": "Common",
+		"value": 1,
+		"density": 4230
+	},
+	"Zirconium Oxides": {
+		"category": "Common",
+		"value": 1,
+		"density": 5680
+	},
+	"Heavy Water": {
+		"category": "Common",
+		"value": 1,
+		"density": 1105
+	},
+	"Silicon Dioxide": {
+		"category": "Common",
+		"value": 1,
+		"density": 2650
+	},
+	"Nickel Oxides": {
+		"category": "Common",
+		"value": 1,
+		"density": 6670
+	},
+	"Iron Oxides": {
+		"category": "Common",
+		"value": 1,
+		"density": 5490
+	},
+	"Calcium Oxide": {
+		"category": "Common",
+		"value": 1,
+		"density": 3340
+	},
+	"Alumina": {
+		"category": "Common",
+		"value": 1,
+		"density": 3985
+	},
+	"Nitrous Oxide": {
+		"category": "Common",
+		"value": 1,
+		"density": 1220
+	},
+	"Oil": {
+		"category": "Common",
+		"value": 1,
+		"density": 825
+	},
+	"Degenerate Matter": {
+		"category": "Exotic",
+		"value": 25,
+		"density": 220
+	},
+	"Neutronium": {
+		"category": "Exotic",
+		"value": 25,
+		"density": 35
+	},
+	"Magnetic Monopoles": {
+		"category": "Exotic",
+		"value": 25,
+		"density": 43410
+	},
+	"Aguuti Nodules": {
+		"category": "Exotic",
+		"value": 25,
+		"density": 45230
+	},
+	"Emerald": {
+		"category": "Precious",
+		"value": 6,
+		"density": 2760
+	},
+	"Reisburg Helices": {
+		"category": "Exotic",
+		"value": 25,
+		"density": 38150
+	},
+	"Sapphire": {
+		"category": "Precious",
+		"value": 6,
+		"density": 4060
+	},
+	"Tzo Crystals": {
+		"category": "Exotic",
+		"value": 25,
+		"density": 33840
+	},
+	"Ruby": {
+		"category": "Precious",
+		"value": 6,
+		"density": 4050
+	}
+}

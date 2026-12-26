@@ -1,0 +1,182 @@
+{
+	"Earthling": {
+		"side": "Ally",
+		"ship_name": "Cruiser",
+		"soi_coords": [
+			180.6,
+			145.0
+		],
+		"soi_radius": 44.6
+	},
+	"Mmrnmhrm": {
+		"side": "Ally",
+		"ship_name": "X-Form",
+		"soi_coords": [
+			69.2,
+			298.9
+		],
+		"soi_radius": 44.4
+	},
+	"Chenjesu": {
+		"side": "Ally",
+		"ship_name": "Broodhome",
+		"soi_coords": [
+			65.0,
+			214.7
+		],
+		"soi_radius": 61.6
+	},
+	"Shofixti": {
+		"side": "Ally",
+		"ship_name": "Scout",
+		"soi_coords": [
+			285.4,
+			18.0
+		],
+		"soi_radius": 34.6
+	},
+	"Yehat": {
+		"side": "Ally",
+		"ship_name": "Terminator",
+		"soi_coords": [
+			488.1,
+			11.7
+		],
+		"soi_radius": 89.5
+	},
+	"Syreen": {
+		"side": "Ally",
+		"ship_name": "Penetrator",
+		"soi_coords": [
+			211.8,
+			119.8
+		],
+		"soi_radius": 35.1
+	},
+	"Arilou": {
+		"side": "Ally",
+		"ship_name": "Skiff",
+		"soi_coords": [
+			43.8,
+			637.2
+		],
+		"soi_radius": 24.2
+	},
+	"Ur-Quan": {
+		"side": "Enemy",
+		"ship_name": "Dreadnought",
+		"soi_coords": [
+			341.6,
+			470.8
+		],
+		"soi_radius": 255.1
+	},
+	"VUX": {
+		"side": "Enemy",
+		"ship_name": "Intruder",
+		"soi_coords": [
+			441.2,
+			155.8
+		],
+		"soi_radius": 55.4
+	},
+	"Androsynth": {
+		"side": "Enemy",
+		"ship_name": "Guardian",
+		"soi_coords": [
+			371.3,
+			260.7
+		],
+		"soi_radius": 47.6
+	},
+	"Spathi": {
+		"side": "Enemy",
+		"ship_name": "Eluder",
+		"soi_coords": [
+			254.9,
+			360.0
+		],
+		"soi_radius": 99.0
+	},
+	"Umgah": {
+		"side": "Enemy",
+		"ship_name": "Drone",
+		"soi_coords": [
+			179.8,
+			600.0
+		],
+		"soi_radius": 49.2
+	},
+	"Ilwrath": {
+		"side": "Enemy",
+		"ship_name": "Avenger",
+		"soi_coords": [
+			0.0,
+			358.3
+		],
+		"soi_radius": 40.6
+	},
+	"Mycon": {
+		"side": "Enemy",
+		"ship_name": "Podship",
+		"soi_coords": [
+			639.2,
+			220.0
+		],
+		"soi_radius": 54.0
+	},
+	"Pkunk": {
+		"side": "Neutral",
+		"ship_name": "Fury",
+		"soi_coords": [
+			50.2,
+			40.1
+		],
+		"soi_radius": 35.1
+	},
+	"Thraddash": {
+		"side": "Enemy",
+		"ship_name": "Torch",
+		"soi_coords": [
+			286.4,
+			852.4
+		],
+		"soi_radius": 82.5
+	},
+	"Druuge": {
+		"side": "Neutral",
+		"ship_name": "Mauler",
+		"soi_coords": [
+			950.0,
+			279.2
+		],
+		"soi_radius": 71.8
+	},
+	"Zoq-Fot-Pik": {
+		"side": "Neutral",
+		"ship_name": "Stinger",
+		"soi_coords": [
+			376.1,
+			533.3
+		],
+		"soi_radius": 31.9
+	},
+	"Utwig": {
+		"side": "Neutral",
+		"ship_name": "Jugger",
+		"soi_coords": [
+			853.4,
+			879.7
+		],
+		"soi_radius": 66.0
+	},
+	"Supox": {
+		"side": "Neutral",
+		"ship_name": "Blade",
+		"soi_coords": [
+			746.8,
+			924.6
+		],
+		"soi_radius": 33.0
+	}
+}

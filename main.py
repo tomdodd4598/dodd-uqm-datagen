@@ -1,13 +1,12 @@
-from consts import *
-
+import json
 import math
 import random
 import typing
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from PIL import Image
 
-random.seed(25565)
+from consts import *
 
 
 def clamp(x, a, b):
@@ -151,20 +150,6 @@ planet_surface_map = {
     'Gas': 'Gaseous',
 }
 
-planet_color_map = {
-    'Blue': 'b',
-    'Cyan': 'c',
-    'Green': 'g',
-    'Orange': 'o',
-    'Purple': 'p',
-    'Red': 'r',
-    'Violet': 'v',
-    'White': 'w',
-    'Yellow': 'y',
-    'Various': 'various',
-    'Rainbow': 'rainbow',
-}
-
 planet_tectonics_map = {
     'No': (1, 1),
     'Low': (2, 3),
@@ -200,7 +185,7 @@ def parse_planet_minerals(part):
         mineral_type = mineral_types[name.strip()]
         mineral_quantity = planet_mineral_quantity_map[desc]
         mineral_quality = planet_mineral_quality_map[desc]
-        minerals.append((mineral_type, mineral_quantity, mineral_quality))
+        minerals.append({'name': mineral_type.name, 'quantity': mineral_quantity, 'quality': mineral_quality})
     return minerals
 
 
@@ -365,7 +350,7 @@ def get_planet_lifeforms(atmosphere, temperature):
     lifeform_quantity = get_planet_lifeform_quantity(atmosphere, temperature)
     planet_lifeform_types = get_planet_lifeform_types(1 + int(math.sqrt(lifeform_quantity)))
     for _ in range(lifeform_quantity):
-        lifeforms.append(random.choice(planet_lifeform_types))
+        lifeforms.append(random.choice(planet_lifeform_types).name)
     return lifeforms
 
 
@@ -441,8 +426,7 @@ class PlanetData:
 @dataclass
 class SystemData:
     name: str
-    x: str
-    y: str
+    coords: tuple[float, float]
     color: str
     temperature: float
     size: str
@@ -454,23 +438,10 @@ class SystemData:
     encounters: list
 
 
-def planet_str(p, is_moon):
-    minerals = ';;'.join([f'{m[0].name},{m[1]},{m[2]},{m[3]}' for m in p.minerals])
-    lifeforms = ';;'.join([f'{life.name}' for life in p.lifeforms])
-    moons = '' if is_moon else '^^'.join([planet_str(m, True) for m in p.moons])
-    s = '::' if is_moon else '??'
-    inhabitants = ';;'.join(p.inhabitants)
-    artifacts = ';;'.join(p.artifacts)
-    sites = ';;'.join(p.sites)
-    encounters = ';;'.join(p.encounters)
-    return f'{p.number}{s}{p.type_name}{s}{p.surface}{s}{p.orbit}{s}{p.atmosphere}{s}{p.temperature}{s}{p.weather}{s}'\
-           f'{p.tectonics}{s}{p.mass}{s}{p.radius}{s}{p.gravity}{s}{p.day}{s}{p.tilt}{s}{p.fuel_use}{s}'\
-           f'{minerals}{s}{lifeforms}{s}{moons}{s}{p.direction}{s}{p.initial_angle}{s}'\
-           f'{inhabitants}{s}{int(p.shielded)}{s}{int(p.starbase)}{s}{artifacts}{s}{sites}{s}{encounters}'
-
-
-def get_planet(is_moon, i, star_size, star_radius, star_luminosity, system_rotation,
-               radius=None, tilt=None, type_name=None, orbit=None, moon_count=None, stats=None):
+def get_planet(
+        is_moon, i, star_size, star_radius, star_luminosity, system_rotation,
+        radius=None, tilt=None, type_name=None, orbit=None, moon_count=None, stats=None
+):
     if type_name is None:
         planet_type = get_moon_type() if is_moon else get_planet_type()
     else:
@@ -478,7 +449,6 @@ def get_planet(is_moon, i, star_size, star_radius, star_luminosity, system_rotat
     type_name = planet_type.name
     size = random.choice(moon_size_map[planet_type.size]) if is_moon else planet_type.size
     surface = planet_type.surface
-    # color = planet_type.color
     tectonics = random.randint(*planet_type.tectonics)
     density = random.uniform(*planet_type.density)
     weather = random.randint(*planet_type.weather)
@@ -517,13 +487,18 @@ def get_planet(is_moon, i, star_size, star_radius, star_luminosity, system_rotat
     fuel_use = get_planet_fuel_use(type_name, radius, mass)
 
     minerals = []
-    for mineral_type, mineral_quantity, mineral_quality in planet_type.minerals:
-        for _ in range(random.randint(*mineral_quantity)):
-            quality = random.randint(*mineral_quality)
+    for mineral in planet_type.minerals:
+        for _ in range(random.randint(*mineral['quantity'])):
+            quality = random.randint(*mineral['quality'])
             quality += random.randint(*system_mineral_bonus_map[star_size])
             latitude = random_latitude()
             longitude = random_longitude()
-            minerals.append((mineral_type, quality, latitude, longitude))
+            minerals.append({
+                'name': mineral['name'],
+                'quality': quality,
+                'latitude': latitude,
+                'longitude': longitude,
+            })
 
     lifeforms = get_planet_lifeforms(atmosphere, temperature)
 
@@ -541,11 +516,11 @@ def get_planet(is_moon, i, star_size, star_radius, star_luminosity, system_rotat
                 moons.append(moon)
 
     return PlanetData(
-        0, type_name, surface,
-        orbit, atmosphere, temperature, weather, tectonics, mass, radius, gravity, day, tilt,
-        fuel_use, minerals, lifeforms,
-        moons, direction, initial_angle,
-        [], False, False, [], [], []
+        number=0, type_name=type_name, surface=surface, orbit=orbit,
+        atmosphere=atmosphere, temperature=temperature, weather=weather, tectonics=tectonics,
+        mass=mass, radius=radius, gravity=gravity, day=day, tilt=tilt, fuel_use=fuel_use,
+        minerals=minerals, lifeforms=lifeforms, moons=moons, direction=direction, initial_angle=initial_angle,
+        inhabitants=[], shielded=False, starbase=False, artifacts=[], sites=[], encounters=[],
     )
 
 
@@ -623,7 +598,7 @@ def set_lifeforms(planet, life):
     for name, count in life:
         lifeform_type = lifeform_type_map[name]
         for _ in range(count):
-            planet.lifeforms.append(lifeform_type)
+            planet.lifeforms.append(lifeform_type.name)
 
 
 def overwrite_sol(system, post_war):
@@ -781,8 +756,8 @@ def overwrite_systems(systems, post_war):
     state = random.getstate()
     for system in systems:
         name = system.name
-        seed_x = round(float(system.x) * 10)
-        seed_y = round(float(system.y) * 10)
+        seed_x = round(system.coords[0] * 10)
+        seed_y = round(system.coords[1] * 10)
         random.seed(65536 * seed_y + seed_x)
 
         if name == 'Sol':
@@ -920,166 +895,162 @@ def overwrite_systems(systems, post_war):
     random.setstate(state)
 
 
-def main(post_war):
-    # Mineral types
-    with open('raw_minerals.txt') as r, open('minerals.txt', 'w') as w:
-        lines = r.readlines()
-        for line in lines:
-            line = line.rstrip()
-            if line:
-                parts = line.split('\t')
-                name = parts[0]
-                category = parts[1].split('.png ')[1]
-                value = mineral_value_map[category]
-                density = int(parts[3])
-                mineral_types[name] = MineralType(name, category, value, density)
-                w.write(f'{name}&&{category}&&{value}&&{density}\n')
+def raw_rows(name, separator):
+    with open(f'raw_{name}.txt', encoding='utf-8') as file:
+        for line in file:
+            if line.strip():
+                yield line.rstrip('\n').split(separator)
 
-    # Lifeform types
-    with open('raw_lifeforms.txt') as r, open('lifeforms.txt', 'w') as w:
-        lines = r.readlines()
-        for line in lines:
-            line = line.rstrip()
-            if line:
-                parts = line.split('\t')
-                name = parts[0]
-                behaviour = lifeform_behaviour_map[parts[2]]
-                intelligence = lifeform_intelligence_map[parts[3]]
-                value = int(parts[4])
-                health = int(parts[5])
-                speed = lifeform_speed_map[parts[6]]
-                danger = lifeform_danger_map[parts[7]]
-                lifeform_type = LifeformType(name, behaviour, intelligence, value, health, speed, danger)
-                lifeform_types.append(lifeform_type)
-                lifeform_type_map[name] = lifeform_type
-                w.write(f'{name}&&{behaviour}&&{intelligence}&&{value}&&{health}&&{speed}&&{danger}\n')
 
-    # Planet types
-    with open('raw_planets.txt') as r, open('planets.txt', 'w') as w:
-        lines = r.readlines()
-        for line in lines:
-            line = line.rstrip()
-            if line:
-                parts = line.split('\t')
-                name = parts[0]
-                size, surface = parts[1].split(', ')
-                size, surface = planet_size_map[size], planet_surface_map[surface]
-                color_name = parts[2]
-                color = planet_color_map[color_name]
-                tectonics = planet_tectonics_map[parts[3]]
-                density, weather = parts[4].split(', ')
-                density, weather = planet_density_map[density], planet_weather_map[weather]
-                minerals = parse_planet_minerals(parts[5])
-                planet_type = PlanetType(name, size, surface, color, tectonics, density, weather, minerals)
-                planet_types.append(planet_type)
-                planet_type_map[name] = planet_type
-                mineral_info = []
-                for mineral_type, quantity, quality in minerals:
-                    mineral_info.append(f'{mineral_type.name},{quantity[0]},{quantity[1]},{quality[0]},{quality[1]}')
-                mineral_info = ';;'.join(mineral_info)
-                w.write(f'{name}&&{size}&&{surface}&&{color_name}&&'
-                        f'{tectonics[0]},{tectonics[1]}&&{density[0]},{density[1]}&&'
-                        f'{weather[0]},{weather[1]}&&{mineral_info}\n')
+def write_data(name, records):
+    with open(f'{name}.json', 'w', encoding='utf-8') as file:
+        json.dump(records, file, indent='\t', ensure_ascii=False, allow_nan=False)
+        file.write('\n')
 
-    # Systems
+
+def named_records(items):
+    records = {}
+    for item in items:
+        record = asdict(item)
+        name = record.pop('name')
+        records[name] = record
+    return records
+
+
+def generate_types():
+    mineral_types.clear()
+    for name, icon, _, density in raw_rows('minerals', '\t'):
+        category = icon.split('.png ')[1]
+        mineral_types[name] = MineralType(name, category, mineral_value_map[category], int(density))
+    write_data('minerals', named_records(mineral_types.values()))
+
+    lifeform_type_map.clear()
+    for name, _, behaviour, intelligence, value, health, speed, danger in raw_rows('lifeforms', '\t'):
+        lifeform_type_map[name] = LifeformType(
+            name, lifeform_behaviour_map[behaviour], lifeform_intelligence_map[intelligence],
+            int(value), int(health), lifeform_speed_map[speed], lifeform_danger_map[danger],
+        )
+    lifeform_types[:] = lifeform_type_map.values()
+    write_data('lifeforms', named_records(lifeform_types))
+
+    planet_type_map.clear()
+    for name, terrain, color, tectonics, environment, minerals in raw_rows('planets', '\t'):
+        size, surface = terrain.split(', ')
+        density, weather = environment.split(', ')
+        planet_type_map[name] = PlanetType(
+            name, planet_size_map[size], planet_surface_map[surface], color,
+            planet_tectonics_map[tectonics], planet_density_map[density],
+            planet_weather_map[weather], parse_planet_minerals(minerals),
+        )
+    planet_types[:] = planet_type_map.values()
+    write_data('planets', named_records(planet_types))
+
+
+def generate_systems(post_war):
     systems = []
-    with open('raw_stars.txt') as r:
-        lines = r.readlines()
-        for line in lines:
-            line = line.rstrip()
-            if line:
-                parts = line.split('\t')
-                color, size = parts[2], parts[3]
-                if color and size:
-                    coords = parts[4].split(' : ')
-                    if len(coords) == 2:
-                        # Star
-                        star_name = (parts[1] + ' ' + parts[0]).lstrip()
-                        star_x, star_y = coords
-                        star_color = get_star_color(color)
-                        star_temperature = random.uniform(*star_temperature_map[star_color])
-                        star_size = star_size_map[size]
-                        star_radius = random.uniform(*star_radius_map[star_size])
-                        star_luminosity = get_star_luminosity(star_temperature, star_radius)
-                        star_mass = get_star_mass(star_luminosity)
-                        system_rotation = 1 if random.getrandbits(1) else -1
+    for constellation, prefix, color, size, position, *_ in raw_rows('stars', '\t'):
+        if not color or not size:
+            continue
 
-                        # Planets
-                        planets = []
-                        planet_probability = system_planet_chance_map[star_size]
-                        for i in range(system_planet_max_count_map[star_size]):
-                            if random.random() < planet_probability:
-                                planets.append(
-                                    get_planet(False, i, star_size, star_radius, star_luminosity, system_rotation)
-                                )
+        name = f'{prefix} {constellation}'.lstrip()
+        x, y = position.split(' : ')
+        color = get_star_color(color)
+        temperature = random.uniform(*star_temperature_map[color])
+        size = star_size_map[size]
+        radius = random.uniform(*star_radius_map[size])
+        luminosity = get_star_luminosity(temperature, radius)
+        mass = get_star_mass(luminosity)
+        rotation = 1 if random.getrandbits(1) else -1
 
-                        systems.append(
-                            SystemData(star_name, star_x, star_y, star_color, star_temperature, star_size,
-                                       star_radius, star_luminosity, star_mass, system_rotation, planets, [])
-                        )
+        planets = []
+        for i in range(system_planet_max_count_map[size]):
+            if random.random() < system_planet_chance_map[size]:
+                planets.append(get_planet(False, i, size, radius, luminosity, rotation))
+
+        systems.append(SystemData(
+            name=name, coords=(float(x), float(y)), color=color, temperature=temperature, size=size,
+            radius=radius, luminosity=luminosity, mass=mass, rotation=rotation, planets=planets, encounters=[],
+        ))
 
     overwrite_systems(systems, post_war)
-    with open('systems.txt', 'w') as w:
-        for system in systems:
-            for i, planet in enumerate(system.planets):
-                planet.number = i + 1
-                for j, moon in enumerate(planet.moons):
-                    moon.number = j + 1
-            planets = '||'.join([planet_str(p, False) for p in system.planets])
-            encounters = ';;'.join(system.encounters)
-            w.write(f'{system.name}&&{system.x}&&{system.y}&&'
-                    f'{system.color}&&{system.temperature}&&{system.size}&&{system.radius}&&{system.luminosity}&&'
-                    f'{system.mass}&&{planets}&&{encounters}\n')
+    for system in systems:
+        for i, planet in enumerate(system.planets, 1):
+            planet.number = i
+            for j, moon in enumerate(planet.moons, 1):
+                moon.number = j
 
-    # Races
-    raw_races = 'raw_races_post_war.txt' if post_war else 'raw_races.txt'
-    with open(raw_races) as r, open('races.txt', 'w') as w:
-        lines = r.readlines()
-        for line in lines:
-            line = line.rstrip()
-            if line:
-                name, side, ship, x, y, radius = line.split('\t')
-                w.write(f'{name}&&{side}&&{ship}&&{x}&&{y}&&{radius}\n')
+    records = named_records(systems)
+    for record in records.values():
+        del record['rotation']
+    write_data('systems', records)
 
-    # Ships
-    with open('raw_ships.txt') as r, open('ships.txt', 'w') as w:
-        lines = r.readlines()
-        for line in lines:
-            line = line.rstrip()
-            if line:
-                parts = line.split(';;')
-                name = parts[0]
-                crew = '??'.join(parts[1].split(','))
-                battery = float(parts[2])
-                battery_regen = 24.0 * float(parts[3]) / (1.0 + float(parts[4]))
-                mass = 28080.0 * float(parts[5])
-                max_vel = 24.0 * float(parts[6])
-                max_ang_vel = 9.425 / (1.0 + float(parts[7]))
 
-                im = Image.open(f'raw_ships/{name}-big-000.png')
-                pix: typing.Any = im.load()
+def generate_races(post_war):
+    races = {}
+    source = 'races_post_war' if post_war else 'races'
+    for name, side, ship, x, y, radius in raw_rows(source, '\t'):
+        races[name] = {
+            'side': side,
+            'ship_name': ship,
+            'soi_coords': [float(x), float(y)],
+            'soi_radius': float(radius),
+        }
+    write_data('races', races)
 
-                width, height = im.size
-                cx, cy = width / 2, height / 2
 
-                area, moi = 0.0, 0.0
-                for x in range(width):
-                    for y in range(height):
-                        da = 0.0100392157 * pix[x, y][3]
-                        area += da
-                        dx, dy = 0.5 + x - cx, 0.5 + y - cy
-                        moi += da * (dx * dx + dy * dy + 0.16666666666666666)
+crew_roles = [
+    'captains',
+    'first_officers',
+    'helm_officers',
+    'weapons_officers',
+    'medical_officers',
+    'security_officers',
+    'xenotech_experts',
+    'systems_engineers',
+    'maintenance_engineers',
+]
 
-                density = mass / area
-                moi *= density
 
-                sqrt_area = math.sqrt(area)
-                thrust = 0.0 * sqrt_area * max_vel + 0.1 * area * max_vel * max_vel
-                area_3_2 = area * sqrt_area
-                ang_thrust = 0.0 * area_3_2 * max_ang_vel + 0.04 * area * area_3_2 * max_ang_vel * max_ang_vel
+def generate_ships():
+    ships = {}
+    for name, crew, battery, regen, wait, mass, speed, turn_wait, _ in raw_rows('ships', ';;'):
+        battery_regen = 24.0 * float(regen) / (1.0 + float(wait))
+        mass = 28080.0 * float(mass)
+        max_vel = 24.0 * float(speed)
+        max_ang_vel = 9.425 / (1.0 + float(turn_wait))
 
-                w.write(f'{name.title()}&&{crew}&&{mass}&&{moi}&&{area}&&{thrust}&&{ang_thrust}&&'
-                        f'{battery}&&{battery_regen}\n')
+        with Image.open(f'raw_ships/{name}-big-000.png') as im:
+            pix: typing.Any = im.load()
+            width, height = im.size
+            cx, cy = width / 2, height / 2
+            area, moi = 0.0, 0.0
+            for x in range(width):
+                for y in range(height):
+                    da = 0.0100392157 * pix[x, y][3]
+                    area += da
+                    dx, dy = 0.5 + x - cx, 0.5 + y - cy
+                    moi += da * (dx * dx + dy * dy + 0.16666666666666666)
+
+        area_3_2 = area * math.sqrt(area)
+        ships[name.title()] = {
+            'crew': dict(zip(crew_roles, map(int, crew.split(',')), strict=True)),
+            'mass': mass,
+            'moi': moi * (mass / area),
+            'area': area,
+            'thrust': 0.1 * area * max_vel * max_vel,
+            'ang_thrust': 0.04 * area * area_3_2 * max_ang_vel * max_ang_vel,
+            'battery': float(battery),
+            'battery_regen': battery_regen,
+        }
+    write_data('ships', ships)
+
+
+def main(post_war):
+    random.seed(25565)
+    generate_types()
+    generate_systems(post_war)
+    generate_races(post_war)
+    generate_ships()
 
 
 if __name__ == '__main__':

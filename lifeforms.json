@@ -1,0 +1,210 @@
+{
+	"Roto-Dendron": {
+		"behaviour": "s",
+		"intelligence": 0,
+		"value": 1,
+		"health": 1,
+		"speed": 0,
+		"danger": 0
+	},
+	"Macrocilla": {
+		"behaviour": "s",
+		"intelligence": 0,
+		"value": 6,
+		"health": 1,
+		"speed": 0,
+		"danger": 0
+	},
+	"Splort Wort": {
+		"behaviour": "s",
+		"intelligence": 0,
+		"value": 3,
+		"health": 1,
+		"speed": 0,
+		"danger": 1
+	},
+	"Whackin' Bush": {
+		"behaviour": "s",
+		"intelligence": 0,
+		"value": 5,
+		"health": 3,
+		"speed": 0,
+		"danger": 2
+	},
+	"Slot Machine Tree": {
+		"behaviour": "s",
+		"intelligence": 0,
+		"value": 2,
+		"health": 10,
+		"speed": 0,
+		"danger": 0
+	},
+	"Neon Worm": {
+		"behaviour": "w",
+		"intelligence": 0,
+		"value": 1,
+		"health": 2,
+		"speed": 1,
+		"danger": 0
+	},
+	"Stiletto Urchin": {
+		"behaviour": "c",
+		"intelligence": 2,
+		"value": 8,
+		"health": 5,
+		"speed": 1,
+		"danger": 0
+	},
+	"Deluxe Blob": {
+		"behaviour": "h",
+		"intelligence": 1,
+		"value": 2,
+		"health": 2,
+		"speed": 1,
+		"danger": 1
+	},
+	"Glowing Medusa": {
+		"behaviour": "w",
+		"intelligence": 0,
+		"value": 3,
+		"health": 8,
+		"speed": 1,
+		"danger": 2
+	},
+	"Carousel Beast": {
+		"behaviour": "h",
+		"intelligence": 2,
+		"value": 10,
+		"health": 15,
+		"speed": 1,
+		"danger": 3
+	},
+	"Mysterious Bees": {
+		"behaviour": "h",
+		"intelligence": 2,
+		"value": 3,
+		"health": 3,
+		"speed": 2,
+		"danger": 1
+	},
+	"Hopping Blobby": {
+		"behaviour": "c",
+		"intelligence": 2,
+		"value": 2,
+		"health": 1,
+		"speed": 2,
+		"danger": 0
+	},
+	"Blood Monkey": {
+		"behaviour": "w",
+		"intelligence": 0,
+		"value": 2,
+		"health": 2,
+		"speed": 2,
+		"danger": 1
+	},
+	"Yompin Yiminy": {
+		"behaviour": "h",
+		"intelligence": 3,
+		"value": 4,
+		"health": 6,
+		"speed": 2,
+		"danger": 2
+	},
+	"Amorphous Trandicula": {
+		"behaviour": "w",
+		"intelligence": 0,
+		"value": 9,
+		"health": 12,
+		"speed": 2,
+		"danger": 3
+	},
+	"Crazy Weasel": {
+		"behaviour": "h",
+		"intelligence": 3,
+		"value": 3,
+		"health": 1,
+		"speed": 3,
+		"danger": 1
+	},
+	"Merry Whumpet": {
+		"behaviour": "c",
+		"intelligence": 3,
+		"value": 1,
+		"health": 1,
+		"speed": 3,
+		"danger": 0
+	},
+	"Fungal Squid": {
+		"behaviour": "h",
+		"intelligence": 1,
+		"value": 7,
+		"health": 8,
+		"speed": 3,
+		"danger": 2
+	},
+	"Penguin Cyclops": {
+		"behaviour": "c",
+		"intelligence": 3,
+		"value": 15,
+		"health": 2,
+		"speed": 3,
+		"danger": 1
+	},
+	"Chicken": {
+		"behaviour": "c",
+		"intelligence": 1,
+		"value": 1,
+		"health": 1,
+		"speed": 3,
+		"danger": 1
+	},
+	"Bubble Vine": {
+		"behaviour": "w",
+		"intelligence": 0,
+		"value": 6,
+		"health": 2,
+		"speed": 1,
+		"danger": 1
+	},
+	"Bug-Eyed Bait": {
+		"behaviour": "c",
+		"intelligence": 3,
+		"value": 4,
+		"health": 2,
+		"speed": 1,
+		"danger": 1
+	},
+	"Goo Burger": {
+		"behaviour": "s",
+		"intelligence": 0,
+		"value": 8,
+		"health": 5,
+		"speed": 0,
+		"danger": 1
+	},
+	"Evil One": {
+		"behaviour": "s",
+		"intelligence": 0,
+		"value": 1,
+		"health": 1,
+		"speed": 0,
+		"danger": 3
+	},
+	"Brainbox Bulldozers": {
+		"behaviour": "w",
+		"intelligence": 0,
+		"value": 0,
+		"health": 1,
+		"speed": 1,
+		"danger": 0
+	},
+	"ZEX's Beauty": {
+		"behaviour": "h",
+		"intelligence": 3,
+		"value": 15,
+		"health": 15,
+		"speed": 3,
+		"danger": 3
+	}
+}

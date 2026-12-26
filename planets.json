@@ -1,0 +1,3204 @@
+{
+	"Acid": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Green",
+		"tectonics": [
+			2,
+			3
+		],
+		"density": [
+			3.75,
+			5.25
+		],
+		"weather": [
+			2,
+			3
+		],
+		"minerals": [
+			{
+				"name": "Sulfuric Acid",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Hydrochloric Acid",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Formic Acid",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Hydrogen Cyanide",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Phosphoric Acid",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Nitric Acid",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			}
+		]
+	},
+	"Alkali": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Green",
+		"tectonics": [
+			2,
+			3
+		],
+		"density": [
+			3.75,
+			5.25
+		],
+		"weather": [
+			4,
+			5
+		],
+		"minerals": [
+			{
+				"name": "Calcium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Barium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Strontium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			}
+		]
+	},
+	"Auric": {
+		"size": "s",
+		"surface": "Smooth",
+		"color": "Yellow",
+		"tectonics": [
+			1,
+			1
+		],
+		"density": [
+			4.75,
+			6.25
+		],
+		"weather": [
+			4,
+			5
+		],
+		"minerals": [
+			{
+				"name": "Gold",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Gold",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Gold",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			}
+		]
+	},
+	"Azure": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Blue",
+		"tectonics": [
+			4,
+			5
+		],
+		"density": [
+			2.75,
+			4.25
+		],
+		"weather": [
+			4,
+			5
+		],
+		"minerals": [
+			{
+				"name": "Indium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Molybdenum",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Vanadium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			}
+		]
+	},
+	"Carbide": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Red",
+		"tectonics": [
+			2,
+			3
+		],
+		"density": [
+			3.75,
+			5.25
+		],
+		"weather": [
+			2,
+			3
+		],
+		"minerals": [
+			{
+				"name": "Carbon",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Carbon",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Carbon",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			}
+		]
+	},
+	"Chlorine": {
+		"size": "m",
+		"surface": "Cratered",
+		"color": "Green",
+		"tectonics": [
+			6,
+			7
+		],
+		"density": [
+			3.75,
+			5.25
+		],
+		"weather": [
+			2,
+			3
+		],
+		"minerals": [
+			{
+				"name": "Chlorine",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Chlorine",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Hydrochloric Acid",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Hydrochloric Acid",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Zinc",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Gallium",
+				"quantity": [
+					0,
+					1
+				],
+				"quality": [
+					1,
+					10
+				]
+			}
+		]
+	},
+	"Chondrite": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Purple",
+		"tectonics": [
+			6,
+			7
+		],
+		"density": [
+			3.75,
+			5.25
+		],
+		"weather": [
+			1,
+			1
+		],
+		"minerals": [
+			{
+				"name": "Ethanol",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Free Radicals",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			}
+		]
+	},
+	"Cimmerian": {
+		"size": "s",
+		"surface": "Smooth",
+		"color": "Red",
+		"tectonics": [
+			2,
+			3
+		],
+		"density": [
+			4.75,
+			6.25
+		],
+		"weather": [
+			1,
+			1
+		],
+		"minerals": [
+			{
+				"name": "Methane",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Ammonia",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Methanol",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Lithium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			}
+		]
+	},
+	"Copper": {
+		"size": "s",
+		"surface": "Smooth",
+		"color": "Green",
+		"tectonics": [
+			1,
+			1
+		],
+		"density": [
+			4.75,
+			6.25
+		],
+		"weather": [
+			4,
+			5
+		],
+		"minerals": [
+			{
+				"name": "Copper",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Copper",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			}
+		]
+	},
+	"Crimson": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Red",
+		"tectonics": [
+			1,
+			1
+		],
+		"density": [
+			3.75,
+			5.25
+		],
+		"weather": [
+			6,
+			7
+		],
+		"minerals": [
+			{
+				"name": "Barium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Boron",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Beryllium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Bismuth",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Bromine",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			}
+		]
+	},
+	"Cyanic": {
+		"size": "s",
+		"surface": "Smooth",
+		"color": "Green",
+		"tectonics": [
+			1,
+			1
+		],
+		"density": [
+			1.75,
+			3.25
+		],
+		"weather": [
+			2,
+			3
+		],
+		"minerals": [
+			{
+				"name": "Cyanoacetylene",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			}
+		]
+	},
+	"Dust": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Red",
+		"tectonics": [
+			2,
+			3
+		],
+		"density": [
+			2.75,
+			4.25
+		],
+		"weather": [
+			4,
+			5
+		],
+		"minerals": [
+			{
+				"name": "Bismuth",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Aluminum",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Potassium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			}
+		]
+	},
+	"Emerald": {
+		"size": "m",
+		"surface": "Smooth",
+		"color": "Green",
+		"tectonics": [
+			1,
+			1
+		],
+		"density": [
+			2.75,
+			4.25
+		],
+		"weather": [
+			1,
+			1
+		],
+		"minerals": [
+			{
+				"name": "Aguuti Nodules",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Emerald",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			}
+		]
+	},
+	"Fluorescent": {
+		"size": "m",
+		"surface": "Cratered",
+		"color": "Violet",
+		"tectonics": [
+			2,
+			3
+		],
+		"density": [
+			4.75,
+			6.25
+		],
+		"weather": [
+			2,
+			3
+		],
+		"minerals": [
+			{
+				"name": "Technetium",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Neon",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Radon",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Potassium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			}
+		]
+	},
+	"Gas Giant": {
+		"size": "l",
+		"surface": "Gaseous",
+		"color": "Various",
+		"tectonics": [
+			1,
+			1
+		],
+		"density": [
+			0.5,
+			1.5
+		],
+		"weather": [
+			8,
+			8
+		],
+		"minerals": [
+			{
+				"name": "Hydrogen",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Helium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Ammonia",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			}
+		]
+	},
+	"Green": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Green",
+		"tectonics": [
+			4,
+			5
+		],
+		"density": [
+			3.75,
+			5.25
+		],
+		"weather": [
+			6,
+			7
+		],
+		"minerals": [
+			{
+				"name": "Praseodymium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Neodymium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			}
+		]
+	},
+	"Halide": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Green",
+		"tectonics": [
+			1,
+			1
+		],
+		"density": [
+			2.75,
+			4.25
+		],
+		"weather": [
+			2,
+			3
+		],
+		"minerals": [
+			{
+				"name": "Fluorine",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Bromine",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Bromine",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Astatine",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Iodine",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			}
+		]
+	},
+	"Hydrocarbon": {
+		"size": "m",
+		"surface": "Smooth",
+		"color": "Blue",
+		"tectonics": [
+			2,
+			3
+		],
+		"density": [
+			3.75,
+			5.25
+		],
+		"weather": [
+			2,
+			3
+		],
+		"minerals": [
+			{
+				"name": "Oil",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Methane",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Bismuth",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Tantalum",
+				"quantity": [
+					0,
+					1
+				],
+				"quality": [
+					1,
+					10
+				]
+			}
+		]
+	},
+	"Infrared": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Red",
+		"tectonics": [
+			2,
+			3
+		],
+		"density": [
+			3.75,
+			5.25
+		],
+		"weather": [
+			6,
+			7
+		],
+		"minerals": [
+			{
+				"name": "Mercury",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			}
+		]
+	},
+	"Iodine": {
+		"size": "m",
+		"surface": "Cratered",
+		"color": "Green",
+		"tectonics": [
+			4,
+			5
+		],
+		"density": [
+			2.75,
+			4.25
+		],
+		"weather": [
+			4,
+			5
+		],
+		"minerals": [
+			{
+				"name": "Iodine",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Magnesium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Tungsten",
+				"quantity": [
+					0,
+					1
+				],
+				"quality": [
+					1,
+					10
+				]
+			}
+		]
+	},
+	"Lanthanide": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Yellow",
+		"tectonics": [
+			6,
+			7
+		],
+		"density": [
+			4.75,
+			6.25
+		],
+		"weather": [
+			2,
+			3
+		],
+		"minerals": [
+			{
+				"name": "Lanthanum",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Cerium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Praseodymium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Neodymium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Promethium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Samarium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Gadolinium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Terbium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			}
+		]
+	},
+	"Magma": {
+		"size": "m",
+		"surface": "Smooth",
+		"color": "Red",
+		"tectonics": [
+			8,
+			8
+		],
+		"density": [
+			4.75,
+			6.25
+		],
+		"weather": [
+			2,
+			3
+		],
+		"minerals": [
+			{
+				"name": "Lead",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Nickel",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Iron",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			}
+		]
+	},
+	"Magnetic": {
+		"size": "m",
+		"surface": "Cratered",
+		"color": "Green",
+		"tectonics": [
+			6,
+			7
+		],
+		"density": [
+			4.75,
+			6.25
+		],
+		"weather": [
+			1,
+			1
+		],
+		"minerals": [
+			{
+				"name": "Zinc",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Nickel",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Magnetic Monopoles",
+				"quantity": [
+					0,
+					1
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Niobium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Iron",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			}
+		]
+	},
+	"Maroon": {
+		"size": "m",
+		"surface": "Cratered",
+		"color": "Red",
+		"tectonics": [
+			1,
+			1
+		],
+		"density": [
+			2.75,
+			4.25
+		],
+		"weather": [
+			4,
+			5
+		],
+		"minerals": [
+			{
+				"name": "Cesium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Silicon",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Phosphorus",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Rhodium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Cadmium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			}
+		]
+	},
+	"Metal": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Orange",
+		"tectonics": [
+			2,
+			3
+		],
+		"density": [
+			4.75,
+			6.25
+		],
+		"weather": [
+			6,
+			7
+		],
+		"minerals": [
+			{
+				"name": "Iron",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Nickel",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Vanadium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Silver",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Uranium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Sulfur",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Copper",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			}
+		]
+	},
+	"Noble": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Blue",
+		"tectonics": [
+			1,
+			1
+		],
+		"density": [
+			1.75,
+			3.25
+		],
+		"weather": [
+			2,
+			3
+		],
+		"minerals": [
+			{
+				"name": "Neon",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Radon",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Argon",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Krypton",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Xenon",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Helium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			}
+		]
+	},
+	"Oolite": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Violet",
+		"tectonics": [
+			2,
+			3
+		],
+		"density": [
+			4.75,
+			6.25
+		],
+		"weather": [
+			6,
+			7
+		],
+		"minerals": [
+			{
+				"name": "Holmium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Erbium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Thulium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Ytterbium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Lutetium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Palladium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Silver",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Iridium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			}
+		]
+	},
+	"Opalescent": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Cyan",
+		"tectonics": [
+			2,
+			3
+		],
+		"density": [
+			2.75,
+			4.25
+		],
+		"weather": [
+			1,
+			1
+		],
+		"minerals": [
+			{
+				"name": "Samarium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Gadolinium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Argon",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Lithium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Silicon",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Arsenic",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			}
+		]
+	},
+	"Organic": {
+		"size": "m",
+		"surface": "Smooth",
+		"color": "Cyan",
+		"tectonics": [
+			4,
+			5
+		],
+		"density": [
+			3.75,
+			5.25
+		],
+		"weather": [
+			2,
+			3
+		],
+		"minerals": [
+			{
+				"name": "Free Radicals",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Formaldehyde",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Carbon",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Carbon Dioxide",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			}
+		]
+	},
+	"Pellucid": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Purple",
+		"tectonics": [
+			1,
+			1
+		],
+		"density": [
+			2.75,
+			4.25
+		],
+		"weather": [
+			2,
+			3
+		],
+		"minerals": [
+			{
+				"name": "Tzo Crystals",
+				"quantity": [
+					0,
+					1
+				],
+				"quality": [
+					1,
+					10
+				]
+			}
+		]
+	},
+	"Plutonic": {
+		"size": "m",
+		"surface": "Cratered",
+		"color": "Yellow",
+		"tectonics": [
+			2,
+			3
+		],
+		"density": [
+			4.75,
+			6.25
+		],
+		"weather": [
+			6,
+			7
+		],
+		"minerals": [
+			{
+				"name": "Beryllium",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Boron",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Lanthanum",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Astatine",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Francium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Titanium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Cerium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			}
+		]
+	},
+	"Primordial": {
+		"size": "m",
+		"surface": "Cratered",
+		"color": "Green",
+		"tectonics": [
+			8,
+			8
+		],
+		"density": [
+			3.75,
+			5.25
+		],
+		"weather": [
+			6,
+			7
+		],
+		"minerals": [
+			{
+				"name": "Cesium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Barium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Rubidium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Methane",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Ammonia",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			}
+		]
+	},
+	"Purple": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Purple",
+		"tectonics": [
+			2,
+			3
+		],
+		"density": [
+			2.75,
+			4.25
+		],
+		"weather": [
+			2,
+			3
+		],
+		"minerals": [
+			{
+				"name": "Rhenium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Cadmium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			}
+		]
+	},
+	"Quasi-degenerate": {
+		"size": "s",
+		"surface": "Smooth",
+		"color": "Green",
+		"tectonics": [
+			4,
+			5
+		],
+		"density": [
+			4.75,
+			6.25
+		],
+		"weather": [
+			1,
+			1
+		],
+		"minerals": [
+			{
+				"name": "Degenerate Matter",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Neutronium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			}
+		]
+	},
+	"Radioactive": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Orange",
+		"tectonics": [
+			1,
+			1
+		],
+		"density": [
+			5.75,
+			7.25
+		],
+		"weather": [
+			2,
+			3
+		],
+		"minerals": [
+			{
+				"name": "Astatine",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Francium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Radium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Actinium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Thorium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Protactinium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			}
+		]
+	},
+	"Rainbow": {
+		"size": "m",
+		"surface": "Smooth",
+		"color": "Rainbow",
+		"tectonics": [
+			1,
+			1
+		],
+		"density": [
+			2.75,
+			4.25
+		],
+		"weather": [
+			2,
+			3
+		],
+		"minerals": [
+			{
+				"name": "Actinium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Thorium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Protactinium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Neptunium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Plutonium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Ozone",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Ozone",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			}
+		]
+	},
+	"Redux": {
+		"size": "m",
+		"surface": "Cratered",
+		"color": "Green",
+		"tectonics": [
+			2,
+			3
+		],
+		"density": [
+			3.75,
+			5.25
+		],
+		"weather": [
+			2,
+			3
+		],
+		"minerals": [
+			{
+				"name": "Bromine",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Oxygen",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Fluorine",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Sulfur",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Chlorine",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Iodine",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Zirconium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			}
+		]
+	},
+	"Ruby": {
+		"size": "m",
+		"surface": "Smooth",
+		"color": "Red",
+		"tectonics": [
+			1,
+			1
+		],
+		"density": [
+			2.75,
+			4.25
+		],
+		"weather": [
+			2,
+			3
+		],
+		"minerals": [
+			{
+				"name": "Tzo Crystals",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Ruby",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			}
+		]
+	},
+	"Sapphire": {
+		"size": "m",
+		"surface": "Smooth",
+		"color": "Cyan",
+		"tectonics": [
+			1,
+			1
+		],
+		"density": [
+			2.75,
+			4.25
+		],
+		"weather": [
+			1,
+			1
+		],
+		"minerals": [
+			{
+				"name": "Reisburg Helices",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Sapphire",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			}
+		]
+	},
+	"Selenic": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "White",
+		"tectonics": [
+			1,
+			1
+		],
+		"density": [
+			2.75,
+			4.25
+		],
+		"weather": [
+			2,
+			3
+		],
+		"minerals": [
+			{
+				"name": "Iron",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Aluminum",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Calcium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			}
+		]
+	},
+	"Shattered": {
+		"size": "m",
+		"surface": "Cratered",
+		"color": "Orange",
+		"tectonics": [
+			8,
+			8
+		],
+		"density": [
+			3.75,
+			5.25
+		],
+		"weather": [
+			1,
+			1
+		],
+		"minerals": [
+			{
+				"name": "Palladium",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Iridium",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Technetium",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Polonium",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Sodium",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Manganese",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Chromium",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			}
+		]
+	},
+	"Superdense": {
+		"size": "s",
+		"surface": "Smooth",
+		"color": "Purple",
+		"tectonics": [
+			6,
+			7
+		],
+		"density": [
+			5.75,
+			7.25
+		],
+		"weather": [
+			6,
+			7
+		],
+		"minerals": [
+			{
+				"name": "Lead",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Osmium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			}
+		]
+	},
+	"Telluric": {
+		"size": "m",
+		"surface": "Cratered",
+		"color": "Blue",
+		"tectonics": [
+			2,
+			3
+		],
+		"density": [
+			3.75,
+			5.25
+		],
+		"weather": [
+			6,
+			7
+		],
+		"minerals": [
+			{
+				"name": "Iridium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Ruthenium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Thallium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			}
+		]
+	},
+	"Treasure": {
+		"size": "s",
+		"surface": "Smooth",
+		"color": "Yellow",
+		"tectonics": [
+			1,
+			1
+		],
+		"density": [
+			5.75,
+			7.25
+		],
+		"weather": [
+			2,
+			3
+		],
+		"minerals": [
+			{
+				"name": "Palladium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Silver",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Silver",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Iridium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Gold",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Platinum",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					11,
+					20
+				]
+			}
+		]
+	},
+	"Ultramarine": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Blue",
+		"tectonics": [
+			1,
+			1
+		],
+		"density": [
+			1.75,
+			3.25
+		],
+		"weather": [
+			6,
+			7
+		],
+		"minerals": [
+			{
+				"name": "Krypton",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Cobalt",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			},
+			{
+				"name": "Holmium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			}
+		]
+	},
+	"Ultraviolet": {
+		"size": "m",
+		"surface": "Cratered",
+		"color": "Violet",
+		"tectonics": [
+			4,
+			5
+		],
+		"density": [
+			4.75,
+			6.25
+		],
+		"weather": [
+			6,
+			7
+		],
+		"minerals": [
+			{
+				"name": "Polonium",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Gold",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Phosphorus",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Scandium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			}
+		]
+	},
+	"Urea": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Yellow",
+		"tectonics": [
+			6,
+			7
+		],
+		"density": [
+			2.75,
+			4.25
+		],
+		"weather": [
+			6,
+			7
+		],
+		"minerals": [
+			{
+				"name": "Ammonia",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Formaldehyde",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					6,
+					15
+				]
+			}
+		]
+	},
+	"Vinylogous": {
+		"size": "m",
+		"surface": "Cratered",
+		"color": "Purple",
+		"tectonics": [
+			2,
+			3
+		],
+		"density": [
+			3.75,
+			5.25
+		],
+		"weather": [
+			1,
+			1
+		],
+		"minerals": [
+			{
+				"name": "Titanium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Arsenic",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Potassium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Rhenium",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			}
+		]
+	},
+	"Water": {
+		"size": "m",
+		"surface": "Cratered",
+		"color": "Blue",
+		"tectonics": [
+			2,
+			3
+		],
+		"density": [
+			3.75,
+			5.25
+		],
+		"weather": [
+			4,
+			5
+		],
+		"minerals": [
+			{
+				"name": "Iron",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Aluminum",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Tin",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Lead",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Uranium",
+				"quantity": [
+					0,
+					1
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Molybdenum",
+				"quantity": [
+					0,
+					1
+				],
+				"quality": [
+					1,
+					10
+				]
+			}
+		]
+	},
+	"Xenolithic": {
+		"size": "m",
+		"surface": "Cratered",
+		"color": "Cyan",
+		"tectonics": [
+			2,
+			3
+		],
+		"density": [
+			3.75,
+			5.25
+		],
+		"weather": [
+			4,
+			5
+		],
+		"minerals": [
+			{
+				"name": "Aluminum",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Platinum",
+				"quantity": [
+					0,
+					4
+				],
+				"quality": [
+					1,
+					10
+				]
+			},
+			{
+				"name": "Germanium",
+				"quantity": [
+					0,
+					1
+				],
+				"quality": [
+					1,
+					10
+				]
+			}
+		]
+	},
+	"Yttric": {
+		"size": "s",
+		"surface": "Cratered",
+		"color": "Violet",
+		"tectonics": [
+			2,
+			3
+		],
+		"density": [
+			4.75,
+			6.25
+		],
+		"weather": [
+			4,
+			5
+		],
+		"minerals": [
+			{
+				"name": "Ytterbium",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			},
+			{
+				"name": "Yttrium",
+				"quantity": [
+					0,
+					8
+				],
+				"quality": [
+					11,
+					20
+				]
+			}
+		]
+	}
+}

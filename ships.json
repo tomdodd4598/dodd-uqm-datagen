@@ -1,0 +1,562 @@
+{
+	"Cruiser": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 1,
+			"helm_officers": 1,
+			"weapons_officers": 3,
+			"medical_officers": 2,
+			"security_officers": 1,
+			"xenotech_experts": 1,
+			"systems_engineers": 5,
+			"maintenance_engineers": 3
+		},
+		"mass": 168480.0,
+		"moi": 304222417.10746306,
+		"area": 6458.91012647779,
+		"thrust": 214291136.61222953,
+		"ang_thrust": 2978247744.6191072,
+		"battery": 18.0,
+		"battery_regen": 2.6666666666666665
+	},
+	"X-Form": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 1,
+			"helm_officers": 1,
+			"weapons_officers": 1,
+			"medical_officers": 2,
+			"security_officers": 2,
+			"xenotech_experts": 2,
+			"systems_engineers": 5,
+			"maintenance_engineers": 5
+		},
+		"mass": 84240.0,
+		"moi": 67304261.98750132,
+		"area": 5605.687223350449,
+		"thrust": 129155033.62599435,
+		"ang_thrust": 928864478.1868186,
+		"battery": 10.0,
+		"battery_regen": 6.857142857142857
+	},
+	"Y-Wing": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 1,
+			"helm_officers": 1,
+			"weapons_officers": 1,
+			"medical_officers": 2,
+			"security_officers": 2,
+			"xenotech_experts": 2,
+			"systems_engineers": 5,
+			"maintenance_engineers": 5
+		},
+		"mass": 84240.0,
+		"moi": 48476506.34141873,
+		"area": 4252.983221500979,
+		"thrust": 612429583.8961409,
+		"ang_thrust": 18628348.94077317,
+		"battery": 10.0,
+		"battery_regen": 3.4285714285714284
+	},
+	"Broodhome": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 1,
+			"helm_officers": 1,
+			"weapons_officers": 9,
+			"medical_officers": 0,
+			"security_officers": 0,
+			"xenotech_experts": 4,
+			"systems_engineers": 8,
+			"maintenance_engineers": 12
+		},
+		"mass": 280800.0,
+		"moi": 531957686.09466463,
+		"area": 27783.8205870076,
+		"thrust": 1166653739.976684,
+		"ang_thrust": 9330534944.710142,
+		"battery": 30.0,
+		"battery_regen": 4.8
+	},
+	"Scout": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 0,
+			"helm_officers": 0,
+			"weapons_officers": 0,
+			"medical_officers": 1,
+			"security_officers": 1,
+			"xenotech_experts": 0,
+			"systems_engineers": 2,
+			"maintenance_engineers": 1
+		},
+		"mass": 28080.0,
+		"moi": 5850909.055788629,
+		"area": 2565.3810231151942,
+		"thrust": 181013284.9910081,
+		"ang_thrust": 296102730.52806574,
+		"battery": 4.0,
+		"battery_regen": 2.4
+	},
+	"Terminator": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 1,
+			"helm_officers": 1,
+			"weapons_officers": 1,
+			"medical_officers": 2,
+			"security_officers": 4,
+			"xenotech_experts": 2,
+			"systems_engineers": 4,
+			"maintenance_engineers": 4
+		},
+		"mass": 84240.0,
+		"moi": 51605063.465495594,
+		"area": 5176.711536489425,
+		"thrust": 268360726.0516118,
+		"ang_thrust": 761228628.4590198,
+		"battery": 10.0,
+		"battery_regen": 6.857142857142857
+	},
+	"Penetrator": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 1,
+			"helm_officers": 1,
+			"weapons_officers": 1,
+			"medical_officers": 2,
+			"security_officers": 1,
+			"xenotech_experts": 1,
+			"systems_engineers": 2,
+			"maintenance_engineers": 2
+		},
+		"mass": 56160.0,
+		"moi": 56864757.24140123,
+		"area": 5899.9466747331535,
+		"thrust": 440428659.29016006,
+		"ang_thrust": 2375105655.2401266,
+		"battery": 16.0,
+		"battery_regen": 3.4285714285714284
+	},
+	"Skiff": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 0,
+			"helm_officers": 1,
+			"weapons_officers": 0,
+			"medical_officers": 1,
+			"security_officers": 0,
+			"xenotech_experts": 1,
+			"systems_engineers": 2,
+			"maintenance_engineers": 0
+		},
+		"mass": 28080.0,
+		"moi": 15509980.421670197,
+		"area": 8868.080953300918,
+		"thrust": 817282340.6562127,
+		"ang_thrust": 26314603555.172825,
+		"battery": 20.0,
+		"battery_regen": 3.4285714285714284
+	},
+	"Dreadnought": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 1,
+			"helm_officers": 1,
+			"weapons_officers": 1,
+			"medical_officers": 4,
+			"security_officers": 16,
+			"xenotech_experts": 6,
+			"systems_engineers": 4,
+			"maintenance_engineers": 8
+		},
+		"mass": 280800.0,
+		"moi": 1011323084.2180861,
+		"area": 44543.28727657878,
+		"thrust": 2309124012.4178443,
+		"ang_thrust": 59516634077.62216,
+		"battery": 42.0,
+		"battery_regen": 3.4285714285714284
+	},
+	"Intruder": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 1,
+			"helm_officers": 1,
+			"weapons_officers": 1,
+			"medical_officers": 2,
+			"security_officers": 3,
+			"xenotech_experts": 1,
+			"systems_engineers": 6,
+			"maintenance_engineers": 4
+		},
+		"mass": 168480.0,
+		"moi": 75873490.58838852,
+		"area": 3000.3902786119124,
+		"thrust": 76214713.70118836,
+		"ang_thrust": 35757817.47533787,
+		"battery": 40.0,
+		"battery_regen": 2.6666666666666665
+	},
+	"Guardian": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 1,
+			"helm_officers": 1,
+			"weapons_officers": 1,
+			"medical_officers": 2,
+			"security_officers": 2,
+			"xenotech_experts": 4,
+			"systems_engineers": 2,
+			"maintenance_engineers": 6
+		},
+		"mass": 168480.0,
+		"moi": 106105230.15955062,
+		"area": 7820.398442064752,
+		"thrust": 259462051.35144752,
+		"ang_thrust": 768696496.5751058,
+		"battery": 24.0,
+		"battery_regen": 2.6666666666666665
+	},
+	"Blazer": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 1,
+			"helm_officers": 1,
+			"weapons_officers": 1,
+			"medical_officers": 2,
+			"security_officers": 2,
+			"xenotech_experts": 4,
+			"systems_engineers": 2,
+			"maintenance_engineers": 6
+		},
+		"mass": 168480.0,
+		"moi": 103322662.24048486,
+		"area": 6876.531460382086,
+		"thrust": 1425917563.6248295,
+		"ang_thrust": 3483263294.637183,
+		"battery": 24.0,
+		"battery_regen": 2.6666666666666665
+	},
+	"Eluder": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 1,
+			"helm_officers": 1,
+			"weapons_officers": 2,
+			"medical_officers": 8,
+			"security_officers": 8,
+			"xenotech_experts": 4,
+			"systems_engineers": 2,
+			"maintenance_engineers": 3
+		},
+		"mass": 196560.0,
+		"moi": 253470608.1507528,
+		"area": 7254.608323644109,
+		"thrust": 962761972.4741392,
+		"ang_thrust": 3981966869.9487557,
+		"battery": 10.0,
+		"battery_regen": 2.1818181818181817
+	},
+	"Drone": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 0,
+			"helm_officers": 1,
+			"weapons_officers": 1,
+			"medical_officers": 1,
+			"security_officers": 0,
+			"xenotech_experts": 2,
+			"systems_engineers": 3,
+			"maintenance_engineers": 1
+		},
+		"mass": 28080.0,
+		"moi": 7584678.228836517,
+		"area": 4141.829025270576,
+		"thrust": 77296470.00120959,
+		"ang_thrust": 156914514.8989686,
+		"battery": 30.0,
+		"battery_regen": 4.768211920529802
+	},
+	"Avenger": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 1,
+			"helm_officers": 1,
+			"weapons_officers": 1,
+			"medical_officers": 2,
+			"security_officers": 4,
+			"xenotech_experts": 0,
+			"systems_engineers": 8,
+			"maintenance_engineers": 4
+		},
+		"mass": 196560.0,
+		"moi": 561920300.7743236,
+		"area": 17197.71861174605,
+		"thrust": 619117870.0228579,
+		"ang_thrust": 15312894716.824219,
+		"battery": 16.0,
+		"battery_regen": 19.2
+	},
+	"Podship": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 0,
+			"helm_officers": 1,
+			"weapons_officers": 1,
+			"medical_officers": 8,
+			"security_officers": 2,
+			"xenotech_experts": 4,
+			"systems_engineers": 3,
+			"maintenance_engineers": 0
+		},
+		"mass": 196560.0,
+		"moi": 221669350.69387466,
+		"area": 17961.221044162652,
+		"thrust": 754198856.1328075,
+		"ang_thrust": 3135207383.011093,
+		"battery": 40.0,
+		"battery_regen": 4.8
+	},
+	"Fury": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 1,
+			"helm_officers": 1,
+			"weapons_officers": 1,
+			"medical_officers": 1,
+			"security_officers": 0,
+			"xenotech_experts": 0,
+			"systems_engineers": 2,
+			"maintenance_engineers": 1
+		},
+		"mass": 28080.0,
+		"moi": 27802214.050250705,
+		"area": 9860.577895834003,
+		"thrust": 2326402198.732958,
+		"ang_thrust": 34306675110.18751,
+		"battery": 12.0,
+		"battery_regen": 0.0
+	},
+	"Torch": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 0,
+			"helm_officers": 1,
+			"weapons_officers": 1,
+			"medical_officers": 1,
+			"security_officers": 1,
+			"xenotech_experts": 0,
+			"systems_engineers": 2,
+			"maintenance_engineers": 1
+		},
+		"mass": 196560.0,
+		"moi": 163508361.35003945,
+		"area": 9914.568797868951,
+		"thrust": 447726063.6016853,
+		"ang_thrust": 8694553708.017962,
+		"battery": 24.0,
+		"battery_regen": 3.4285714285714284
+	},
+	"Mauler": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 0,
+			"helm_officers": 1,
+			"weapons_officers": 2,
+			"medical_officers": 2,
+			"security_officers": 4,
+			"xenotech_experts": 0,
+			"systems_engineers": 3,
+			"maintenance_engineers": 1
+		},
+		"mass": 140400.0,
+		"moi": 240205862.13528502,
+		"area": 5020.14996764791,
+		"thrust": 115664255.25460784,
+		"ang_thrust": 253789954.63483053,
+		"battery": 32.0,
+		"battery_regen": 0.47058823529411764
+	},
+	"Stinger": {
+		"crew": {
+			"captains": 3,
+			"first_officers": 0,
+			"helm_officers": 0,
+			"weapons_officers": 2,
+			"medical_officers": 1,
+			"security_officers": 0,
+			"xenotech_experts": 0,
+			"systems_engineers": 2,
+			"maintenance_engineers": 2
+		},
+		"mass": 140400.0,
+		"moi": 141451655.9655736,
+		"area": 10567.178053662745,
+		"thrust": 973871129.4255586,
+		"ang_thrust": 10196714998.151842,
+		"battery": 10.0,
+		"battery_regen": 4.8
+	},
+	"Jugger": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 1,
+			"helm_officers": 1,
+			"weapons_officers": 1,
+			"medical_officers": 3,
+			"security_officers": 3,
+			"xenotech_experts": 4,
+			"systems_engineers": 2,
+			"maintenance_engineers": 4
+		},
+		"mass": 224640.0,
+		"moi": 382576936.7336279,
+		"area": 18752.07030014634,
+		"thrust": 1399834547.0778043,
+		"ang_thrust": 42774581971.92554,
+		"battery": 20.0,
+		"battery_regen": 0.0
+	},
+	"Blade": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 1,
+			"helm_officers": 1,
+			"weapons_officers": 1,
+			"medical_officers": 2,
+			"security_officers": 0,
+			"xenotech_experts": 1,
+			"systems_engineers": 3,
+			"maintenance_engineers": 2
+		},
+		"mass": 112320.0,
+		"moi": 125288654.81217371,
+		"area": 10614.824171374836,
+		"thrust": 978262195.6339049,
+		"ang_thrust": 10312043338.142277,
+		"battery": 16.0,
+		"battery_regen": 4.8
+	},
+	"Avatar": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 1,
+			"helm_officers": 1,
+			"weapons_officers": 9,
+			"medical_officers": 0,
+			"security_officers": 0,
+			"xenotech_experts": 4,
+			"systems_engineers": 10,
+			"maintenance_engineers": 16
+		},
+		"mass": 280800.0,
+		"moi": 557242108.378085,
+		"area": 18984.166927914528,
+		"thrust": 1339522818.433649,
+		"ang_thrust": 11027614769.526087,
+		"battery": 42.0,
+		"battery_regen": 12.0
+	},
+	"Flagship": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 0,
+			"helm_officers": 0,
+			"weapons_officers": 0,
+			"medical_officers": 0,
+			"security_officers": 0,
+			"xenotech_experts": 0,
+			"systems_engineers": 0,
+			"maintenance_engineers": 0
+		},
+		"mass": 280800.0,
+		"moi": 849462225.4691463,
+		"area": 25654.71376056591,
+		"thrust": 147771151.26085967,
+		"ang_thrust": 1156100615.6275349,
+		"battery": 42.0,
+		"battery_regen": 2.1818181818181817
+	},
+	"Marauder": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 1,
+			"helm_officers": 1,
+			"weapons_officers": 1,
+			"medical_officers": 4,
+			"security_officers": 16,
+			"xenotech_experts": 6,
+			"systems_engineers": 4,
+			"maintenance_engineers": 8
+		},
+		"mass": 280800.0,
+		"moi": 790973062.0517075,
+		"area": 30081.214786227963,
+		"thrust": 1559410174.5180578,
+		"ang_thrust": 22305970678.44568,
+		"battery": 42.0,
+		"battery_regen": 4.8
+	},
+	"Nemesis": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 0,
+			"helm_officers": 1,
+			"weapons_officers": 1,
+			"medical_officers": 1,
+			"security_officers": 8,
+			"xenotech_experts": 0,
+			"systems_engineers": 2,
+			"maintenance_engineers": 2
+		},
+		"mass": 112320.0,
+		"moi": 116171264.1393537,
+		"area": 11195.100878050343,
+		"thrust": 789926317.9552321,
+		"ang_thrust": 11779659745.147245,
+		"battery": 20.0,
+		"battery_regen": 3.4285714285714284
+	},
+	"Probe": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 0,
+			"helm_officers": 1,
+			"weapons_officers": 1,
+			"medical_officers": 0,
+			"security_officers": 0,
+			"xenotech_experts": 1,
+			"systems_engineers": 4,
+			"maintenance_engineers": 4
+		},
+		"mass": 28080.0,
+		"moi": 67770245.09658591,
+		"area": 17419.90653361941,
+		"thrust": 3612191818.8113213,
+		"ang_thrust": 142310603463.78143,
+		"battery": 20.0,
+		"battery_regen": 0.0
+	},
+	"Trader": {
+		"crew": {
+			"captains": 1,
+			"first_officers": 1,
+			"helm_officers": 1,
+			"weapons_officers": 1,
+			"medical_officers": 2,
+			"security_officers": 2,
+			"xenotech_experts": 4,
+			"systems_engineers": 4,
+			"maintenance_engineers": 4
+		},
+		"mass": 196560.0,
+		"moi": 289009955.45595396,
+		"area": 21713.8196375299,
+		"thrust": 1620927950.413752,
+		"ang_thrust": 9874685342.110006,
+		"battery": 42.0,
+		"battery_regen": 4.8
+	}
+}
