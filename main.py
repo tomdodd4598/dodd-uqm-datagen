@@ -1013,11 +1013,17 @@ crew_roles = [
 
 def generate_ships():
     ships = {}
-    for name, crew, battery, regen, wait, mass, speed, turn_wait, _ in raw_rows('ships', ';;'):
-        battery_regen = 24.0 * float(regen) / (1.0 + float(wait))
+    frame_rate = 24.0
+    facing_count = 16
+    speed_fraction = 0.8
+    time_factor = math.atanh(speed_fraction)
+    for row in raw_rows('ships', ';;'):
+        name, crew, battery, regen, wait, mass, speed, thrust_increment, thrust_wait, turn_wait, _ = row
+        battery_regen = frame_rate * float(regen) / (1.0 + float(wait))
         mass = 28080.0 * float(mass)
-        max_vel = 24.0 * float(speed)
-        max_ang_vel = 9.425 / (1.0 + float(turn_wait))
+        raw_acceleration = frame_rate ** 2 * float(thrust_increment) / (1.0 + float(thrust_wait))
+        facing_interval = (1.0 + float(turn_wait)) / frame_rate
+        max_turn_rate = math.tau / (facing_count * facing_interval)
 
         with Image.open(f'raw_ships/{name}-big-000.png') as im:
             pix: typing.Any = im.load()
@@ -1031,14 +1037,15 @@ def generate_ships():
                     dx, dy = 0.5 + x - cx, 0.5 + y - cy
                     moi += da * (dx * dx + dy * dy + 0.16666666666666666)
 
-        area_3_2 = area * math.sqrt(area)
         ships[name.title()] = {
             'crew': dict(zip(crew_roles, map(int, crew.split(',')), strict=True)),
             'mass': mass,
             'moi': moi * (mass / area),
             'area': area,
-            'thrust': 0.1 * area * max_vel * max_vel,
-            'ang_thrust': 0.04 * area * area_3_2 * max_ang_vel * max_ang_vel,
+            'max_speed': frame_rate * float(speed),
+            'max_turn_rate': max_turn_rate,
+            'acceleration': time_factor / speed_fraction * raw_acceleration,
+            'angular_acceleration': time_factor * max_turn_rate / facing_interval,
             'battery': float(battery),
             'battery_regen': battery_regen,
         }
