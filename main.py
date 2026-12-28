@@ -1015,7 +1015,7 @@ def generate_ships():
     ships = {}
     frame_rate = 24.0
     facing_count = 16
-    speed_fraction = 0.8
+    speed_fraction = 0.9
     time_factor = math.atanh(speed_fraction)
     for row in raw_rows('ships', ';;'):
         name, crew, battery, regen, wait, mass, speed, thrust_increment, thrust_wait, turn_wait, _ = row
