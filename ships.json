@@ -11,6 +11,12 @@
 			"systems_engineers": 5,
 			"maintenance_engineers": 3
 		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
+		},
 		"mass": 168480.0,
 		"moi": 304222417.10746306,
 		"area": 6458.91012647779,
@@ -32,6 +38,12 @@
 			"xenotech_experts": 2,
 			"systems_engineers": 5,
 			"maintenance_engineers": 5
+		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
 		},
 		"mass": 84240.0,
 		"moi": 67304261.98750132,
@@ -55,6 +67,12 @@
 			"systems_engineers": 5,
 			"maintenance_engineers": 5
 		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
+		},
 		"mass": 84240.0,
 		"moi": 48476506.34141873,
 		"area": 4252.983221500979,
@@ -76,6 +94,12 @@
 			"xenotech_experts": 4,
 			"systems_engineers": 8,
 			"maintenance_engineers": 12
+		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
 		},
 		"mass": 280800.0,
 		"moi": 531957686.09466463,
@@ -99,6 +123,12 @@
 			"systems_engineers": 2,
 			"maintenance_engineers": 1
 		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
+		},
 		"mass": 28080.0,
 		"moi": 5850909.055788629,
 		"area": 2565.3810231151942,
@@ -120,6 +150,12 @@
 			"xenotech_experts": 2,
 			"systems_engineers": 4,
 			"maintenance_engineers": 4
+		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
 		},
 		"mass": 84240.0,
 		"moi": 51605063.465495594,
@@ -143,6 +179,12 @@
 			"systems_engineers": 2,
 			"maintenance_engineers": 2
 		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
+		},
 		"mass": 56160.0,
 		"moi": 56864757.24140123,
 		"area": 5899.9466747331535,
@@ -164,6 +206,12 @@
 			"xenotech_experts": 1,
 			"systems_engineers": 2,
 			"maintenance_engineers": 0
+		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
 		},
 		"mass": 28080.0,
 		"moi": 15509980.421670197,
@@ -187,6 +235,12 @@
 			"systems_engineers": 4,
 			"maintenance_engineers": 8
 		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
+		},
 		"mass": 280800.0,
 		"moi": 1011323084.2180861,
 		"area": 44543.28727657878,
@@ -208,6 +262,12 @@
 			"xenotech_experts": 1,
 			"systems_engineers": 6,
 			"maintenance_engineers": 4
+		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
 		},
 		"mass": 168480.0,
 		"moi": 75873490.58838852,
@@ -231,6 +291,12 @@
 			"systems_engineers": 2,
 			"maintenance_engineers": 6
 		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
+		},
 		"mass": 168480.0,
 		"moi": 106105230.15955062,
 		"area": 7820.398442064752,
@@ -252,6 +318,12 @@
 			"xenotech_experts": 4,
 			"systems_engineers": 2,
 			"maintenance_engineers": 6
+		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
 		},
 		"mass": 168480.0,
 		"moi": 103322662.24048486,
@@ -275,6 +347,12 @@
 			"systems_engineers": 2,
 			"maintenance_engineers": 3
 		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
+		},
 		"mass": 196560.0,
 		"moi": 253470608.1507528,
 		"area": 7254.608323644109,
@@ -296,6 +374,12 @@
 			"xenotech_experts": 2,
 			"systems_engineers": 3,
 			"maintenance_engineers": 1
+		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 1,
+			"side": 0,
+			"ang": 1
 		},
 		"mass": 28080.0,
 		"moi": 7584678.228836517,
@@ -319,6 +403,12 @@
 			"systems_engineers": 8,
 			"maintenance_engineers": 4
 		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
+		},
 		"mass": 196560.0,
 		"moi": 561920300.7743236,
 		"area": 17197.71861174605,
@@ -340,6 +430,12 @@
 			"xenotech_experts": 4,
 			"systems_engineers": 3,
 			"maintenance_engineers": 0
+		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
 		},
 		"mass": 196560.0,
 		"moi": 221669350.69387466,
@@ -363,6 +459,12 @@
 			"systems_engineers": 2,
 			"maintenance_engineers": 1
 		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
+		},
 		"mass": 28080.0,
 		"moi": 27802214.050250705,
 		"area": 9860.577895834003,
@@ -384,6 +486,12 @@
 			"xenotech_experts": 0,
 			"systems_engineers": 2,
 			"maintenance_engineers": 1
+		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
 		},
 		"mass": 196560.0,
 		"moi": 163508361.35003945,
@@ -407,6 +515,12 @@
 			"systems_engineers": 3,
 			"maintenance_engineers": 1
 		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
+		},
 		"mass": 140400.0,
 		"moi": 240205862.13528502,
 		"area": 5020.14996764791,
@@ -428,6 +542,12 @@
 			"xenotech_experts": 0,
 			"systems_engineers": 2,
 			"maintenance_engineers": 2
+		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
 		},
 		"mass": 140400.0,
 		"moi": 141451655.9655736,
@@ -451,6 +571,12 @@
 			"systems_engineers": 2,
 			"maintenance_engineers": 4
 		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
+		},
 		"mass": 224640.0,
 		"moi": 382576936.7336279,
 		"area": 18752.07030014634,
@@ -472,6 +598,12 @@
 			"xenotech_experts": 1,
 			"systems_engineers": 3,
 			"maintenance_engineers": 2
+		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 1,
+			"ang": 1
 		},
 		"mass": 112320.0,
 		"moi": 125288654.81217371,
@@ -495,6 +627,12 @@
 			"systems_engineers": 10,
 			"maintenance_engineers": 16
 		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
+		},
 		"mass": 280800.0,
 		"moi": 557242108.378085,
 		"area": 18984.166927914528,
@@ -516,6 +654,12 @@
 			"xenotech_experts": 0,
 			"systems_engineers": 0,
 			"maintenance_engineers": 0
+		},
+		"thruster_capacities": {
+			"forward": 11,
+			"retro": 0,
+			"side": 0,
+			"ang": 8
 		},
 		"mass": 280800.0,
 		"moi": 849462225.4691463,
@@ -539,6 +683,12 @@
 			"systems_engineers": 4,
 			"maintenance_engineers": 8
 		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
+		},
 		"mass": 280800.0,
 		"moi": 790973062.0517075,
 		"area": 30081.214786227963,
@@ -560,6 +710,12 @@
 			"xenotech_experts": 0,
 			"systems_engineers": 2,
 			"maintenance_engineers": 2
+		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
 		},
 		"mass": 112320.0,
 		"moi": 116171264.1393537,
@@ -583,6 +739,12 @@
 			"systems_engineers": 4,
 			"maintenance_engineers": 4
 		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 1,
+			"side": 0,
+			"ang": 1
+		},
 		"mass": 28080.0,
 		"moi": 67770245.09658591,
 		"area": 17419.90653361941,
@@ -604,6 +766,12 @@
 			"xenotech_experts": 4,
 			"systems_engineers": 4,
 			"maintenance_engineers": 4
+		},
+		"thruster_capacities": {
+			"forward": 1,
+			"retro": 0,
+			"side": 0,
+			"ang": 1
 		},
 		"mass": 196560.0,
 		"moi": 289009955.45595396,

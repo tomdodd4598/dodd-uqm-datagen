@@ -1,7 +1,5 @@
 import json
-import math
 import random
-import typing
 
 from dataclasses import asdict, dataclass
 from PIL import Image
@@ -1011,6 +1009,9 @@ crew_roles = [
 ]
 
 
+thruster_positions = ['forward', 'retro', 'side', 'ang']
+
+
 def generate_ships():
     ships = {}
     frame_rate = 24.0
@@ -1018,7 +1019,7 @@ def generate_ships():
     speed_fraction = 0.9
     time_factor = math.atanh(speed_fraction)
     for row in raw_rows('ships', ';;'):
-        name, crew, battery, regen, wait, mass, speed, thrust_increment, thrust_wait, turn_wait, _ = row
+        name, crew, battery, regen, wait, mass, speed, thrust_increment, thrust_wait, turn_wait, capacities = row
         battery_regen = frame_rate * float(regen) / (1.0 + float(wait))
         mass = 28080.0 * float(mass)
         raw_acceleration = frame_rate ** 2 * float(thrust_increment) / (1.0 + float(thrust_wait))
@@ -1026,7 +1027,7 @@ def generate_ships():
         max_turn_rate = math.tau / (facing_count * facing_interval)
 
         with Image.open(f'raw_ships/{name}-big-000.png') as im:
-            pix: typing.Any = im.load()
+            pix = im.load()
             width, height = im.size
             cx, cy = width / 2, height / 2
             area, moi = 0.0, 0.0
@@ -1039,6 +1040,7 @@ def generate_ships():
 
         ships[name.title()] = {
             'crew': dict(zip(crew_roles, map(int, crew.split(',')), strict=True)),
+            'thruster_capacities': dict(zip(thruster_positions, map(int, capacities.split(',')), strict=True)),
             'mass': mass,
             'moi': moi * (mass / area),
             'area': area,
@@ -1052,12 +1054,20 @@ def generate_ships():
     write_data('ships', ships)
 
 
+def generate_thrusters():
+    thrusters = {}
+    for name, multiplier in raw_rows('thrusters', '\t'):
+        thrusters[name] = {'multiplier': float(multiplier)}
+    write_data('thrusters', thrusters)
+
+
 def main(post_war):
     random.seed(25565)
     generate_types()
     generate_systems(post_war)
     generate_races(post_war)
     generate_ships()
+    generate_thrusters()
 
 
 if __name__ == '__main__':

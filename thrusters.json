@@ -1,0 +1,11 @@
+{
+	"Thermonuclear": {
+		"multiplier": 1.0
+	},
+	"Confined Fusion": {
+		"multiplier": 1.25
+	},
+	"Antimatter": {
+		"multiplier": 1.5
+	}
+}

@@ -1,0 +1,3 @@
+Thermonuclear	1.0
+Confined Fusion	1.25
+Antimatter	1.5
